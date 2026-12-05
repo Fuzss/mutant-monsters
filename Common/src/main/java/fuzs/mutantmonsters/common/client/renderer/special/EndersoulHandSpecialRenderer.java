@@ -32,7 +32,7 @@ public class EndersoulHandSpecialRenderer implements NoDataSpecialModelRenderer 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
         float partialTick = this.minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        float ageInTicks = this.minecraft.player.tickCount + partialTick;
+        float ageInTicks = this.minecraft.player != null ? this.minecraft.player.tickCount + partialTick : 0.0F;
         RenderType renderType = ModRenderTypes.energySwirl(ENDERSOUL_HAND_TEXTURE_LOCATION,
                 ageInTicks * 0.008F,
                 ageInTicks * 0.008F);
