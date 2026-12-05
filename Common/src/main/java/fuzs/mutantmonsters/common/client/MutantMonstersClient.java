@@ -159,7 +159,8 @@ public class MutantMonstersClient implements ClientModConstructor {
 
     @Override
     public void onRegisterRenderPipelines(RenderPipelinesContext context) {
-        context.registerRenderPipeline(ModRenderTypes.ENERGY_SWIRL_RENDER_PIPELINE);
+        context.registerPipeline(ModRenderTypes.ENERGY_SWIRL);
+        context.registerOitPipelineSet(ModRenderTypes.OIT_ENERGY_SWIRL);
     }
 
     @Override
