@@ -194,7 +194,7 @@ public class CreeperMinionEgg extends Entity implements OwnableEntity {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand interactionHand, Vec3 location) {
-        if (!player.isSecondaryUseActive() && player.hasPose(Pose.STANDING) && !player.hasPassenger(this)) {
+        if (!player.isSecondaryUseActive() && player.hasPose(Pose.STANDING) && !player.hasIndirectPassenger(this)) {
             if (this.startRiding(this.getTopPassenger(player))) {
                 if (this.level() instanceof ServerLevel) {
                     this.setOwner(player);
