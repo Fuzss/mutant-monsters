@@ -14,7 +14,6 @@ import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -25,7 +24,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityTypeIds;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SkullBlock;
@@ -111,11 +110,11 @@ public class ModRegistry {
             () -> new ContextKeySet.Builder().required(LootContextParams.THIS_ENTITY).build());
 
     public static final DataAttachmentType<Entity, List<SeismicWave>> SEISMIC_WAVE_ATTACHMENT_TYPE = DataAttachmentRegistry.<List<SeismicWave>>entityBuilder()
-            .defaultValue(BuiltInRegistries.ENTITY_TYPE.getResourceKey(EntityTypes.PLAYER).orElseThrow(),
+            .defaultValue(EntityTypeIds.PLAYER,
                     Collections.emptyList())
             .build(MutantMonsters.id("seismic_waves"));
     public static final DataAttachmentType<Entity, Optional<Boolean>> LEFT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE = DataAttachmentRegistry.<Optional<Boolean>>entityBuilder()
-            .defaultValue(BuiltInRegistries.ENTITY_TYPE.getResourceKey(EntityTypes.PLAYER).orElseThrow(),
+            .defaultValue(EntityTypeIds.PLAYER,
                     Optional.empty())
             .networkSynchronized(ByteBufCodecs.BOOL.apply(ByteBufCodecs::optional),
                     // Do not sync to players to bypass this bug in Fabric: https://github.com/FabricMC/fabric-api/issues/4943
@@ -123,7 +122,7 @@ public class ModRegistry {
                             (Entity entity) -> Function.identity()::apply : PlayerSet::nearEntity)
             .build(MutantMonsters.id("left_shoulder_creeper_minion"));
     public static final DataAttachmentType<Entity, Optional<Boolean>> RIGHT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE = DataAttachmentRegistry.<Optional<Boolean>>entityBuilder()
-            .defaultValue(BuiltInRegistries.ENTITY_TYPE.getResourceKey(EntityTypes.PLAYER).orElseThrow(),
+            .defaultValue(EntityTypeIds.PLAYER,
                     Optional.empty())
             .networkSynchronized(ByteBufCodecs.BOOL.apply(ByteBufCodecs::optional),
                     // Do not sync to players to bypass this bug in Fabric: https://github.com/FabricMC/fabric-api/issues/4943
