@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "mod": {
         "id": "mutantmonsters",
         "group": "fuzs.mutantmonsters",
         "name": "Mutant Monsters",
-        "version": "26.3.3",
+        "version": "26.4.0",
         "authors": [
             "shcott21",
             "Chumbanotz",
