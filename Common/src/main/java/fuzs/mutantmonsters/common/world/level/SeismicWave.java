@@ -3,7 +3,7 @@ package fuzs.mutantmonsters.common.world.level;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModAttachmentTypes;
 import fuzs.mutantmonsters.common.init.ModTags;
 import fuzs.mutantmonsters.common.network.ClientboundSeismicWaveFluidParticlesMessage;
 import fuzs.mutantmonsters.common.services.CommonAbstractions;
@@ -131,7 +131,7 @@ public class SeismicWave extends BlockPos {
             Player playerEntity = entity instanceof Player ? (Player) entity : null;
             if (playerEntity != null && playerEntity.mayBuild() || serverLevel.getGameRules()
                     .get(GameRules.MOB_GRIEFING)) {
-                if (blockstate.is(ModTags.TURNS_INTO_DIRT_BLOCK_TAG)) {
+                if (blockstate.is(ModTags.Blocks.TURNS_INTO_DIRT)) {
                     serverLevel.setBlockAndUpdate(this, Blocks.DIRT.defaultBlockState());
                 }
 
@@ -189,13 +189,13 @@ public class SeismicWave extends BlockPos {
 
     public static void addAll(Player player, Collection<SeismicWave> seismicWaves) {
         ImmutableList.Builder<SeismicWave> builder = ImmutableList.builder();
-        builder.addAll(ModRegistry.SEISMIC_WAVE_ATTACHMENT_TYPE.get(player));
+        builder.addAll(ModAttachmentTypes.SEISMIC_WAVE.get(player));
         builder.addAll(seismicWaves);
-        ModRegistry.SEISMIC_WAVE_ATTACHMENT_TYPE.set(player, builder.build());
+        ModAttachmentTypes.SEISMIC_WAVE.set(player, builder.build());
     }
 
     public static SeismicWave poll(Player player) {
-        List<SeismicWave> seismicWaves = ModRegistry.SEISMIC_WAVE_ATTACHMENT_TYPE.get(player);
+        List<SeismicWave> seismicWaves = ModAttachmentTypes.SEISMIC_WAVE.get(player);
         if (seismicWaves.size() > MAX_SEISMIC_WAVES_PER_PLAYER) {
             seismicWaves = seismicWaves.subList(seismicWaves.size() - MAX_SEISMIC_WAVES_PER_PLAYER,
                     seismicWaves.size());
@@ -204,7 +204,7 @@ public class SeismicWave extends BlockPos {
         if (!seismicWaves.isEmpty()) {
             SeismicWave seismicWave = seismicWaves.getFirst();
             seismicWaves = seismicWaves.subList(1, seismicWaves.size());
-            ModRegistry.SEISMIC_WAVE_ATTACHMENT_TYPE.set(player, ImmutableList.copyOf(seismicWaves));
+            ModAttachmentTypes.SEISMIC_WAVE.set(player, ImmutableList.copyOf(seismicWaves));
             return seismicWave;
         } else {
             return null;

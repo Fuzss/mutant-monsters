@@ -8,6 +8,7 @@ import fuzs.mutantmonsters.common.world.entity.mutant.MutantSnowGolem;
 import fuzs.puzzleslib.common.api.item.v2.ItemHelper;
 import fuzs.puzzleslib.common.api.util.v1.EntityHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -15,6 +16,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,7 +29,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
@@ -55,7 +57,7 @@ public class ThrowableBlock extends ThrowableProjectile {
     }
 
     public ThrowableBlock(double x, double y, double z, LivingEntity livingEntity) {
-        super(ModEntityTypes.THROWABLE_BLOCK_ENTITY_TYPE.value(), x, y, z, livingEntity.level());
+        super(ModEntityTypes.THROWABLE_BLOCK.value(), x, y, z, livingEntity.level());
         this.setOwner(livingEntity);
     }
 
@@ -134,7 +136,7 @@ public class ThrowableBlock extends ThrowableProjectile {
     }
 
     public boolean isThrownBySnowGolem() {
-        return this.getOwner() != null && this.getOwner().is(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value());
+        return this.getOwner() != null && this.getOwner().is(ModEntityTypes.MUTANT_SNOW_GOLEM.value());
     }
 
     @Override
@@ -142,7 +144,7 @@ public class ThrowableBlock extends ThrowableProjectile {
         if (this.getOwner() != null && this.getOwner().is(EntityTypeIds.PLAYER)) {
             return 0.04;
         } else if (this.getOwner() != null && this.getOwner()
-                .is((ResourceKey<EntityType<?>>) (ResourceKey<?>) ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.key())) {
+                .is((ResourceKey<EntityType<?>>) (ResourceKey<?>) ModEntityTypes.MUTANT_SNOW_GOLEM.key())) {
             return 0.06;
         } else {
             return 0.01;
@@ -223,7 +225,7 @@ public class ThrowableBlock extends ThrowableProjectile {
                 this.setDeltaMovement(x * offset, y * offset, z * offset);
                 this.move(MoverType.SELF, this.getDeltaMovement());
                 if (!this.level().isClientSide() && (!thrower.isAlive() || thrower.isSpectator()
-                        || !((LivingEntity) thrower).isHolding(ModItems.ENDERSOUL_HAND_ITEM.value()))) {
+                        || !((LivingEntity) thrower).isHolding(ModItems.ENDERSOUL_HAND.value()))) {
                     this.setHeld(false);
                 }
             }
@@ -250,7 +252,7 @@ public class ThrowableBlock extends ThrowableProjectile {
         ItemStack itemStack = player.getItemInHand(interactionHand);
         if (player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
-        } else if (!itemStack.is(ModItems.ENDERSOUL_HAND_ITEM)) {
+        } else if (!itemStack.is(ModItems.ENDERSOUL_HAND)) {
             return InteractionResult.PASS;
         } else if (this.isHeld()) {
             if (this.getOwner() == player) {
@@ -313,9 +315,9 @@ public class ThrowableBlock extends ThrowableProjectile {
                 }
             }
 
-            this.playSound(this.getBlockState().getSoundType().getBreakSound(),
-                    0.8F,
-                    (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 0.8F);
+            this.getBlockState().getSounds(this.level()).breakSound().ifPresent((Holder<SoundEvent> breakSound) -> {
+                this.playSound(breakSound, 0.8F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 0.8F);
+            });
         } else {
             boolean throwerAllowedToPlace = isThrowerAllowedToPlace(livingEntity);
             if (hitResult.getType() == HitResult.Type.BLOCK) {
@@ -333,10 +335,10 @@ public class ThrowableBlock extends ThrowableProjectile {
                                         this.getBlockState(),
                                         livingEntity,
                                         ItemStack.EMPTY);
-                        SoundType soundType = this.getBlockState().getSoundType();
-                        this.playSound(soundType.getPlaceSound(),
-                                (soundType.getVolume() + 1.0F) / 2.0F,
-                                soundType.getPitch() * 0.8F);
+                        BlockSoundSet soundSet = this.getBlockState().getSounds(this.level());
+                        soundSet.placeSound().ifPresent((Holder<SoundEvent> placeSound) -> {
+                            this.playSound(placeSound, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F);
+                        });
                     } else {
                         this.level()
                                 .levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK,
@@ -365,7 +367,7 @@ public class ThrowableBlock extends ThrowableProjectile {
             if (this.level() instanceof ServerLevel serverLevel) {
                 for (Entity entity : this.level()
                         .getEntities(this, this.getBoundingBox().inflate(2.0), this::canHitEntity)) {
-                    if (!entity.is(livingEntity) && this.distanceToSqr(entity) <= 4.0) {
+                    if (entity != livingEntity && this.distanceToSqr(entity) <= 4.0) {
                         entity.hurtServer(serverLevel,
                                 this.level().damageSources().mobProjectile(this, livingEntity),
                                 (float) (6 + this.random.nextInt(3)));

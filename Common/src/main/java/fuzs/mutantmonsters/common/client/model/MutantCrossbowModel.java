@@ -114,7 +114,7 @@ public class MutantCrossbowModel extends Model<MutantSkeletonRenderState> {
             float time = (state.animationTime - 5.0F) / 7.0F;
             this.animShoot(Mth.sin(time * Mth.PI / 2.0F * 0.4F));
         } else if (state.animationTime < 26.0F) {
-            float time = Mth.clamp(state.animationTime - 25.0F, 0.0F, 1.0F);
+            float time = Math.clamp(state.animationTime - 25.0F, 0.0F, 1.0F);
             this.animShoot(Mth.cos(time * Mth.PI / 2.0F));
         } else if (state.animationTime < 30.0F) {
             this.animRope();
@@ -128,7 +128,7 @@ public class MutantCrossbowModel extends Model<MutantSkeletonRenderState> {
             float time = (state.animationTime - 17.0F) / 3.0F;
             this.animShoot(Mth.sin(time * Mth.PI / 2.0F * 0.4F));
         } else if (state.animationTime < 24.0F) {
-            float time = Mth.clamp(state.animationTime - 25.0F, 0.0F, 1.0F);
+            float time = Math.clamp(state.animationTime - 25.0F, 0.0F, 1.0F);
             this.animShoot(Mth.cos(time * Mth.PI / 2.0F));
         } else if (state.animationTime < 28.0F) {
             this.animRope();

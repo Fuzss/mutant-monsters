@@ -4,8 +4,10 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fuzs.mutantmonsters.common.MutantMonsters;
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModLootTables;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.init.ModTags;
 import fuzs.mutantmonsters.common.util.EntityUtil;
@@ -23,6 +25,7 @@ import fuzs.puzzleslib.common.api.util.v1.DamageHelper;
 import fuzs.puzzleslib.common.api.util.v1.EntityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -70,7 +73,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
@@ -87,7 +90,9 @@ import java.util.stream.IntStream;
 
 public class MutantEnderman extends MutantMonster implements NeutralMob, AnimatedEntity {
     public static final Predicate<Entity> ENDER_TARGETS = EntitySelector.LIVING_ENTITY_STILL_ALIVE.and(EntitySelector.NO_CREATIVE_OR_SPECTATOR)
-            .and((Entity entity) -> !entity.is(ModTags.ENDER_FRIENDS_ENTITY_TYPE_TAG));
+            .and((Entity entity) -> {
+                return !entity.is(ModTags.EntityTypes.ENDER_FRIENDS);
+            });
     private static final Identifier STEP_HEIGHT_MODIFIER_CLONING_ID = MutantMonsters.id("cloning");
     private static final AttributeModifier STEP_HEIGHT_MODIFIER_CLONING = new AttributeModifier(
             STEP_HEIGHT_MODIFIER_CLONING_ID,
@@ -241,7 +246,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
 
     private void setClone(boolean isClone) {
         this.entityData.set(DATA_CLONE, isClone);
-        this.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_MORPH_SOUND_EVENT.value(), 2.0F, this.getVoicePitch());
+        this.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_MORPH.value(), 2.0F, this.getVoicePitch());
         this.level().broadcastEntityEvent(this, (byte) 0);
     }
 
@@ -298,7 +303,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
     @Override
     protected EntityDimensions getDefaultDimensions(Pose pose) {
         if (this.isClone()) {
-            return ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value().getDimensions();
+            return ModEntityTypes.ENDERSOUL_CLONE.value().getDimensions();
         } else {
             return super.getDefaultDimensions(pose);
         }
@@ -385,13 +390,15 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                             startPos);
                     if (mobGriefing && this.canPlaceBlock(serverLevel, startPos, heldState, startPos.below())) {
                         serverLevel.setBlockAndUpdate(startPos, heldState);
-                        SoundType soundType = heldState.getSoundType();
-                        serverLevel.playSound(null,
-                                startPos,
-                                soundType.getPlaceSound(),
-                                SoundSource.BLOCKS,
-                                (soundType.getVolume() + 1.0F) / 2.0F,
-                                soundType.getPitch() * 0.8F);
+                        BlockSoundSet soundSet = heldState.getSounds(serverLevel);
+                        soundSet.placeSound().ifPresent((Holder<SoundEvent> placeSound) -> {
+                            serverLevel.playSound(null,
+                                    startPos,
+                                    placeSound.value(),
+                                    SoundSource.BLOCKS,
+                                    (soundSet.volume() + 1.0F) / 2.0F,
+                                    soundSet.pitch() * 0.8F);
+                        });
                         this.setHeldBlock(i, Optional.empty(), 0);
                     } else if (!mobGriefing || this.random.nextInt(50) == 0) {
                         this.triggerThrowBlock = true;
@@ -489,7 +496,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                 if (armIndex != -1 && canBlockBeHeld(serverLevel,
                         pos,
                         blockState,
-                        ModTags.MUTANT_ENDERMAN_HOLDABLE_IMMUNE_BLOCK_TAG)) {
+                        ModTags.Blocks.MUTANT_ENDERMAN_HOLDABLE_IMMUNE)) {
                     this.setHeldBlock(armIndex, Optional.of(blockState), 0);
                     if (EntityHelper.isMobGriefingAllowed(serverLevel, this)) {
                         serverLevel.removeBlock(pos, false);
@@ -654,8 +661,8 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                 } else {
                     if (!this.isAnimationPlaying() && this.isAlive()) {
                         Entity entity = damageSource.getEntity();
-                        boolean isDodgingPossible =
-                                entity == null || damageSource.is(ModTags.MUTANT_ENDERMAN_DODGE_DAMAGE_TYPE_TAG);
+                        boolean isDodgingPossible = entity == null
+                                || damageSource.is(ModTags.DamageTypes.MUTANT_ENDERMAN_DODGE);
                         if (this.teleportByChance(isDodgingPossible ? 3 : 6, entity)) {
                             if (entity instanceof LivingEntity) {
                                 this.setLastHurtByMob((LivingEntity) entity);
@@ -740,12 +747,12 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                             .playLocalSound(this.xo,
                                     this.yo,
                                     this.zo,
-                                    ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT_SOUND_EVENT.value(),
+                                    ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT.value(),
                                     this.getSoundSource(),
                                     1.0F,
                                     1.0F,
                                     false);
-                    this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT_SOUND_EVENT.value(), 1.0F, 1.0F);
+                    this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT.value(), 1.0F, 1.0F);
                 }
             }
 
@@ -822,7 +829,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
             double tempZ = (useCurrentPos ? this.getZ() : (double) teleportPos.getZ())
                     + (this.random.nextDouble() - 0.5) * (double) this.getBbWidth();
             this.level()
-                    .addParticle(ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(),
+                    .addParticle(ModParticleTypes.ENDERSOUL.value(),
                             tempX,
                             tempY,
                             tempZ,
@@ -895,7 +902,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
         this.deathTime++;
         this.setDeltaMovement(0.0, Math.min(this.getDeltaMovement().y, 0.0), 0.0);
         if (this.deathTime == 80) {
-            this.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_DEATH_SOUND_EVENT.value(), 5.0F, this.getVoicePitch());
+            this.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_DEATH.value(), 5.0F, this.getVoicePitch());
         }
 
         if (this.deathTime >= 60) {
@@ -945,7 +952,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
 
         if (this.level() instanceof ServerLevel serverLevel && this.deathTime >= 100 && this.deathTime < 150
                 && this.deathTime % 6 == 0 && serverLevel.getGameRules().get(GameRules.MOB_DROPS)) {
-            this.lootTable = Optional.of(ModRegistry.MUTANT_ENDERMAN_CONTINUOUS_LOOT_TABLE);
+            this.lootTable = Optional.of(ModLootTables.MUTANT_ENDERMAN_CONTINUOUS);
             this.dropFromLootTable(serverLevel,
                     this.deathCause != null ? this.deathCause : serverLevel.damageSources().generic(),
                     this.lastHurtByPlayerMemoryTime > 0);
@@ -966,7 +973,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
 
     @Override
     protected Component getTypeName() {
-        return this.isClone() ? ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value().getDescription() :
+        return this.isClone() ? ModEntityTypes.ENDERSOUL_CLONE.value().getDescription() :
                 super.getTypeName();
     }
 
@@ -1009,17 +1016,17 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ENDERMAN_HURT.value();
     }
 
     private boolean isBeingLookedAtBy(LivingEntity target) {
@@ -1061,10 +1068,12 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
     }
 
     record HeldBlock(Optional<BlockState> blockState, int heldTicks) {
-        public static final Codec<HeldBlock> CODEC = RecordCodecBuilder.create(instance -> instance.group(BlockState.CODEC.lenientOptionalFieldOf(
-                                "block_state").forGetter(HeldBlock::blockState),
-                        Codec.INT.optionalFieldOf("held_ticks", 0).forGetter(HeldBlock::heldTicks))
-                .apply(instance, HeldBlock::new));
+        public static final Codec<HeldBlock> CODEC = RecordCodecBuilder.create((RecordCodecBuilder.Instance<HeldBlock> instance) -> {
+            return instance.group(BlockState.CODEC.lenientOptionalFieldOf("block_state")
+                                    .forGetter(HeldBlock::blockState),
+                            Codec.INT.optionalFieldOf("held_ticks", 0).forGetter(HeldBlock::heldTicks))
+                    .apply(instance, HeldBlock::new);
+        });
         public static final Codec<List<HeldBlock>> LIST_CODEC = CODEC.listOf();
     }
 
@@ -1158,7 +1167,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                             target.getY() + target.getRandom().nextDouble() + (target instanceof Player ? 13.0 : 7.0);
                     double z = target.getZ() + (target.getRandom().nextDouble() - 0.5) * 14.0;
                     EntityUtil.stunRavager(target);
-                    EntityUtil.sendParticlePacket(target, ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(), 256);
+                    EntityUtil.sendParticlePacket(target, ModParticleTypes.ENDERSOUL.value(), 256);
                     target.teleportTo(x, y, z);
                     this.mob.level()
                             .playSound(null,
@@ -1170,7 +1179,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                                     1.2F,
                                     0.9F + target.getRandom().nextFloat() * 0.2F);
                     target.hurt(DamageHelper.damageSource(this.mob.level(),
-                            ModRegistry.PIERCING_MOB_ATTACK_DAMAGE_TYPE,
+                            ModDamageTypes.PIERCING_MOB_ATTACK,
                             this.mob), 6.0F);
                 }
             }
@@ -1193,7 +1202,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
             this.mob.animation = MutantEnderman.TELEPORT_ANIMATION;
             this.mob.animationTick = 0;
             MutantEnderman.teleportAttack((ServerLevel) this.mob.level(), this.mob);
-            this.mob.getTeleportPosition().ifPresent(pos -> {
+            this.mob.getTeleportPosition().ifPresent((BlockPos pos) -> {
                 this.mob.setPos((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5);
             });
             if (!this.mob.isSilent()) {
@@ -1202,11 +1211,11 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                                 this.mob.xo,
                                 this.mob.yo,
                                 this.mob.zo,
-                                ModSoundEvents.ENTITY_MUTANT_ENDERMAN_TELEPORT_SOUND_EVENT.value(),
+                                ModSoundEvents.ENTITY_MUTANT_ENDERMAN_TELEPORT.value(),
                                 this.mob.getSoundSource(),
                                 1.0F,
                                 1.0F);
-                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_TELEPORT_SOUND_EVENT.value(), 1.0F, 1.0F);
+                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_TELEPORT.value(), 1.0F, 1.0F);
             }
 
             MutantEnderman.teleportAttack((ServerLevel) this.mob.level(), this.mob);
@@ -1222,7 +1231,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
         public void stop() {
             this.mob.stopRiding();
             this.mob.fallDistance = 0.0F;
-            this.mob.getTeleportPosition().ifPresent(pos -> {
+            this.mob.getTeleportPosition().ifPresent((BlockPos pos) -> {
                 this.mob.teleportTo((double) pos.getX() + 0.5, pos.getY(), (double) pos.getZ() + 0.5);
             });
             super.stop();
@@ -1260,7 +1269,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                 serverLevel.getWeatherData().setRaining(false);
                 serverLevel.broadcastEntityEvent(this.mob, (byte) 0);
                 RandomSource random = this.mob.random;
-                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_SCREAM_SOUND_EVENT.value(),
+                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ENDERMAN_SCREAM.value(),
                         5.0F,
                         0.7F + random.nextFloat() * 0.2F);
 
@@ -1269,7 +1278,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
                         ENDER_TARGETS)) {
                     if (this.mob.distanceToSqr(entity) < 400.0) {
                         entity.hurt(DamageHelper.damageSource(serverLevel,
-                                ModRegistry.PIERCING_MOB_ATTACK_DAMAGE_TYPE,
+                                ModDamageTypes.PIERCING_MOB_ATTACK,
                                 this.mob), 4.0F);
                         if (entity instanceof Mob mobEntity) {
                             mobEntity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 120, 3));
@@ -1399,7 +1408,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
         }
 
         private void createClone(double x, double y, double z) {
-            EndersoulClone clone = ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value()
+            EndersoulClone clone = ModEntityTypes.ENDERSOUL_CLONE.value()
                     .create(this.mob.level(), EntitySpawnReason.MOB_SUMMONED);
             clone.setCloner(this.mob);
             this.cloneList.add(clone);
@@ -1487,7 +1496,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
             this.mob.level()
                     .playSound(null,
                             this.mob,
-                            ModSoundEvents.ENTITY_MUTANT_ENDERMAN_STARE_SOUND_EVENT.value(),
+                            ModSoundEvents.ENTITY_MUTANT_ENDERMAN_STARE.value(),
                             this.mob.getSoundSource(),
                             2.5F,
                             0.7F + this.mob.random.nextFloat() * 0.2F);
@@ -1510,7 +1519,7 @@ public class MutantEnderman extends MutantMonster implements NeutralMob, Animate
             super.stop();
             this.attackTarget.stopRiding();
             DamageSource damageSource = DamageHelper.damageSource(this.mob.level(),
-                    ModRegistry.PIERCING_MOB_ATTACK_DAMAGE_TYPE,
+                    ModDamageTypes.PIERCING_MOB_ATTACK,
                     this.mob);
             this.attackTarget.hurtServer((ServerLevel) this.mob.level(), damageSource, 2.0F);
             this.attackTarget.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,

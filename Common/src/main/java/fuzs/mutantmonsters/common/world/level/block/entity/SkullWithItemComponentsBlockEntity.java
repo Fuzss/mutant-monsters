@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.world.level.block.entity;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModBlockEntityTypes;
 import fuzs.puzzleslib.common.api.block.v1.entity.BlockEntityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
@@ -25,7 +25,7 @@ public class SkullWithItemComponentsBlockEntity extends SkullBlockEntity {
 
     public SkullWithItemComponentsBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, Blocks.PLAYER_HEAD.defaultBlockState());
-        BlockEntityHelper.init(this, ModRegistry.SKULL_BLOCK_ENTITY_TYPE.value(), blockState);
+        BlockEntityHelper.init(this, ModBlockEntityTypes.SKULL.value(), blockState);
     }
 
     @Override

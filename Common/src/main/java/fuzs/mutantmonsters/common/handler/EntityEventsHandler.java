@@ -99,7 +99,7 @@ public class EntityEventsHandler {
     }
 
     public static EventResult onLivingDrops(LivingEntity entity, DamageSource damageSource, Collection<ItemEntity> itemDrops, boolean recentlyHit) {
-        if (damageSource.getEntity() instanceof SpiderPig && entity.is(ModTags.SPIDER_PIG_TARGETS_ENTITY_TYPE_TAG)) {
+        if (damageSource.getEntity() instanceof SpiderPig && entity.is(ModTags.EntityTypes.SPIDER_PIG_TARGETS)) {
             return EventResult.INTERRUPT;
         } else {
             return EventResult.PASS;

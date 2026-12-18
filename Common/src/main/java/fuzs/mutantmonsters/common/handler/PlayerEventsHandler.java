@@ -1,8 +1,9 @@
 package fuzs.mutantmonsters.common.handler;
 
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import fuzs.mutantmonsters.common.init.ModItems;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.EndersoulFragment;
@@ -38,7 +39,7 @@ public class PlayerEventsHandler {
 
     public static EventResult onUseItemTick(LivingEntity livingEntity, ItemStack itemStack, InteractionHand interactionHand, MutableInt remainingUseDuration) {
         // quick charge for bows
-        if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.MUTANT_SKELETON_CHESTPLATE_ITEM)) {
+        if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.MUTANT_SKELETON_CHESTPLATE)) {
             if (itemStack.getItem() instanceof BowItem
                     && BowItem.getPowerForTime(itemStack.getUseDuration(livingEntity) - remainingUseDuration.getAsInt())
                     < 1.0F) {
@@ -52,7 +53,7 @@ public class PlayerEventsHandler {
     public static EventResult onArrowLoose(Player player, ItemStack weapon, Level level, MutableInt charge) {
         if (IS_USING_BOW.get()) {
             return EventResult.PASS;
-        } else if (player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.MUTANT_SKELETON_SKULL_ITEM)
+        } else if (player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.MUTANT_SKELETON_SKULL)
                 && weapon.getItem() instanceof BowItem) {
             IS_USING_BOW.set(Boolean.TRUE);
             try {
@@ -94,7 +95,7 @@ public class PlayerEventsHandler {
         for (LivingEntity livingEntity : serverLevel.getEntitiesOfClass(LivingEntity.class, box)) {
             if (livingEntity != player && player.getVehicle() != livingEntity) {
                 DamageSource damageSource = DamageHelper.damageSource(serverLevel,
-                        ModRegistry.PLAYER_SEISMIC_WAVE_DAMAGE_TYPE,
+                        ModDamageTypes.PLAYER_SEISMIC_WAVE,
                         player);
                 livingEntity.hurtServer(serverLevel, damageSource, 6.0F + player.getRandom().nextInt(3));
             }
@@ -109,12 +110,12 @@ public class PlayerEventsHandler {
             ServerLevel serverLevel = serverPlayer.level();
             if (serverLevel.getRandom().nextInt(500) == 0) {
                 EntityType<?> entityType = compoundTag.read("id", EntityType.CODEC).orElse(null);
-                if (entityType == ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value()) {
+                if (entityType == ModEntityTypes.CREEPER_MINION.value()) {
                     serverLevel.playSound(null,
                             serverPlayer.getX(),
                             serverPlayer.getY(),
                             serverPlayer.getZ(),
-                            ModSoundEvents.ENTITY_CREEPER_MINION_AMBIENT_SOUND_EVENT.value(),
+                            ModSoundEvents.ENTITY_CREEPER_MINION_AMBIENT.value(),
                             serverPlayer.getSoundSource(),
                             1.0F,
                             (serverLevel.getRandom().nextFloat() - serverLevel.getRandom().nextFloat()) * 0.2F + 1.5F);
@@ -124,7 +125,7 @@ public class PlayerEventsHandler {
     }
 
     public static EventResult onItemToss(ServerPlayer serverPlayer, ItemStack itemStack) {
-        boolean isHoldingEndersoulHand = itemStack.is(ModItems.ENDERSOUL_HAND_ITEM) && itemStack.isDamaged();
+        boolean isHoldingEndersoulHand = itemStack.is(ModItems.ENDERSOUL_HAND) && itemStack.isDamaged();
         if (itemStack.is(Items.ENDER_EYE) || isHoldingEndersoulHand) {
             int endersoulFragments = 0;
 
@@ -137,13 +138,13 @@ public class PlayerEventsHandler {
             }
 
             if (endersoulFragments > 0) {
-                EntityUtil.sendParticlePacket(serverPlayer, ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(), 256);
+                EntityUtil.sendParticlePacket(serverPlayer, ModParticleTypes.ENDERSOUL.value(), 256);
                 int additionalDamageValue = endersoulFragments * 60;
                 if (isHoldingEndersoulHand) {
                     int damageValue = itemStack.getDamageValue() - additionalDamageValue;
                     itemStack.setDamageValue(Math.max(damageValue, 0));
                 } else {
-                    ItemStack newItemStack = new ItemStack(ModItems.ENDERSOUL_HAND_ITEM);
+                    ItemStack newItemStack = new ItemStack(ModItems.ENDERSOUL_HAND);
                     newItemStack.setDamageValue(newItemStack.getMaxDamage() - additionalDamageValue);
                     ItemEntity itemEntity = serverPlayer.createItemStackToDrop(newItemStack, false, true);
                     if (itemEntity != null) {

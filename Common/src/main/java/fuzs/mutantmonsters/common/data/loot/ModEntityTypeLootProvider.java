@@ -23,26 +23,26 @@ public class ModEntityTypeLootProvider extends AbstractEntityLootSubProvider {
 
     @Override
     public void generate() {
-        this.add(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value(),
+        this.add(ModEntityTypes.CREEPER_MINION.value(),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(LootItem.lootTableItem(Items.GUNPOWDER)
                                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments,
                                                 ContextFloatProviders.between(0.0F, 1.0F))))));
-        this.add(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value(), LootTable.lootTable());
-        this.add(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(), LootTable.lootTable());
-        this.add(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(), LootTable.lootTable());
-        this.add(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(), LootTable.lootTable());
-        this.add(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value(),
+        this.add(ModEntityTypes.ENDERSOUL_CLONE.value(), LootTable.lootTable());
+        this.add(ModEntityTypes.MUTANT_CREEPER.value(), LootTable.lootTable());
+        this.add(ModEntityTypes.MUTANT_ENDERMAN.value(), LootTable.lootTable());
+        this.add(ModEntityTypes.MUTANT_SKELETON.value(), LootTable.lootTable());
+        this.add(ModEntityTypes.MUTANT_SNOW_GOLEM.value(),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(LootItem.lootTableItem(Items.SNOWBALL)
                                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(32, 48))))));
-        this.add(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(),
+        this.add(ModEntityTypes.MUTANT_ZOMBIE.value(),
                 LootTable.lootTable()
-                        .withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.HULK_HAMMER_ITEM.value()))));
-        this.add(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(),
+                        .withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.HULK_HAMMER.value()))));
+        this.add(ModEntityTypes.SPIDER_PIG.value(),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(NestedLootTable.lootTableReference(this.lootTables.getOrThrow(EntityTypes.PIG.getDefaultLootTable()

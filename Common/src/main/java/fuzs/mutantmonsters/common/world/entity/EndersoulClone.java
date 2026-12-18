@@ -144,11 +144,11 @@ public class EndersoulClone extends Monster {
                             this.xo,
                             this.yo,
                             this.zo,
-                            ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT_SOUND_EVENT.value(),
+                            ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT.value(),
                             this.getSoundSource(),
                             1.0F,
                             1.0F);
-            this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT_SOUND_EVENT.value(), 1.0F, 1.0F);
+            this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_CLONE_TELEPORT.value(), 1.0F, 1.0F);
             this.stopRiding();
         }
 
@@ -183,11 +183,6 @@ public class EndersoulClone extends Monster {
     }
 
     @Override
-    public boolean is(Entity entityIn) {
-        return super.is(entityIn) || entityIn instanceof MutantEnderman;
-    }
-
-    @Override
     public boolean saveAsPassenger(ValueOutput valueOutput) {
         return this.cloner == null && super.saveAsPassenger(valueOutput);
     }
@@ -205,6 +200,6 @@ public class EndersoulClone extends Monster {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_ENDERSOUL_CLONE_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_ENDERSOUL_CLONE_DEATH.value();
     }
 }

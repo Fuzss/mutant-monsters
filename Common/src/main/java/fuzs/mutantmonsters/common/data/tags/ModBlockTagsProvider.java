@@ -17,9 +17,9 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModTags.ENDERSOUL_HAND_HOLDABLE_IMMUNE_BLOCK_TAG).addTag(BlockTags.WITHER_IMMUNE);
-        this.tag(ModTags.MUTANT_ENDERMAN_HOLDABLE_IMMUNE_BLOCK_TAG).addTag(BlockTags.WITHER_IMMUNE);
-        this.tag(ModTags.TURNS_INTO_DIRT_BLOCK_TAG)
+        this.tag(ModTags.Blocks.ENDERSOUL_HAND_HOLDABLE_IMMUNE).addTag(BlockTags.WITHER_IMMUNE);
+        this.tag(ModTags.Blocks.MUTANT_ENDERMAN_HOLDABLE_IMMUNE).addTag(BlockTags.WITHER_IMMUNE);
+        this.tag(ModTags.Blocks.TURNS_INTO_DIRT)
                 .addTag(BlockTags.GRASS_BLOCKS)
                 .add(BlockItemIds.DIRT_PATH.block())
                 .add(BlockItemIds.FARMLAND.block());

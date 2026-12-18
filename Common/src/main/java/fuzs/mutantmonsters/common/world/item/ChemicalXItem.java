@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.world.item;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModMobEffects;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -16,7 +16,7 @@ public class ChemicalXItem extends SplashPotionItem {
     }
 
     public static PotionContents getPotionContents() {
-        return PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(ModRegistry.CHEMICAL_X_MOB_EFFECT, 1));
+        return PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(ModMobEffects.CHEMICAL_X, 1));
     }
 
     @Override

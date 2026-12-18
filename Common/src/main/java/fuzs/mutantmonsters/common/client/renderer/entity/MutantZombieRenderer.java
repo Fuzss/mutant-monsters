@@ -101,7 +101,7 @@ public class MutantZombieRenderer extends MobRenderer<MutantZombie, MutantZombie
     protected int getModelTint(MutantZombieRenderState renderState) {
         if (renderState.vanishTime > 0.0F) {
             float alpha = 1.0F - renderState.vanishTime;
-            return ARGB.white(Mth.clamp(alpha, 0.0F, 1.0F));
+            return ARGB.white(Math.clamp(alpha, 0.0F, 1.0F));
         } else {
             return super.getModelTint(renderState);
         }

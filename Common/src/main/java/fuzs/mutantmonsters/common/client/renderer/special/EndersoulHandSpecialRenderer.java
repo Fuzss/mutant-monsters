@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import fuzs.mutantmonsters.common.MutantMonsters;
 import fuzs.mutantmonsters.common.client.model.EndersoulHandModel;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -33,7 +33,7 @@ public class EndersoulHandSpecialRenderer implements NoDataSpecialModelRenderer 
     public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
         float partialTick = this.minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float ageInTicks = this.minecraft.player != null ? this.minecraft.player.tickCount + partialTick : 0.0F;
-        RenderType renderType = ModRenderTypes.energySwirl(ENDERSOUL_HAND_TEXTURE_LOCATION,
+        RenderType renderType = ModRenderPipelines.energySwirl(ENDERSOUL_HAND_TEXTURE_LOCATION,
                 ageInTicks * 0.008F,
                 ageInTicks * 0.008F);
         // ignore enchanting glint, it looks bad

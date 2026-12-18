@@ -18,28 +18,31 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).add(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE);
-        this.tag(EntityTypeTags.IMPACT_PROJECTILES).add(ModEntityTypes.THROWABLE_BLOCK_ENTITY_TYPE);
-        this.tag(EntityTypeTags.ZOMBIES).add(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE);
-        this.tag(EntityTypeTags.SKELETONS).add(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE);
-        this.tag(ModTags.MUTANTS_ENTITY_TYPE_TAG)
-                .add(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE,
-                        ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE,
-                        ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE,
-                        ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE,
-                        ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE);
-        this.tag(ModTags.SPIDER_PIG_TARGETS_ENTITY_TYPE_TAG).add(EntityTypeIds.SPIDER, EntityTypeIds.PIG);
-        this.tag(ModTags.SPIDER_PIG_FRIENDS_ENTITY_TYPE_TAG).add(EntityTypeIds.SPIDER, EntityTypeIds.CAVE_SPIDER);
-        this.tag(ModTags.ENDER_FRIENDS_ENTITY_TYPE_TAG)
+        this.tag(EntityTypeTags.IMMUNE_TO_FREEZING).add(ModEntityTypes.MUTANT_SNOW_GOLEM);
+        this.tag(EntityTypeTags.IMMUNE_TO_POISON).add(ModEntityTypes.SPIDER_PIG);
+        this.tag(EntityTypeTags.IMPACT_PROJECTILES).add(ModEntityTypes.THROWABLE_BLOCK);
+        this.tag(EntityTypeTags.ZOMBIES).add(ModEntityTypes.MUTANT_ZOMBIE);
+        this.tag(EntityTypeTags.SKELETONS).add(ModEntityTypes.MUTANT_SKELETON);
+        this.tag(ModTags.EntityTypes.MUTANTS)
+                .add(ModEntityTypes.MUTANT_CREEPER,
+                        ModEntityTypes.MUTANT_ENDERMAN,
+                        ModEntityTypes.MUTANT_SKELETON,
+                        ModEntityTypes.MUTANT_SNOW_GOLEM,
+                        ModEntityTypes.MUTANT_ZOMBIE);
+        this.tag(ModTags.EntityTypes.SPIDER_PIG_TARGETS)
+                .add(EntityTypeIds.SPIDER, EntityTypeIds.PIG);
+        this.tag(ModTags.EntityTypes.SPIDER_PIG_FRIENDS)
+                .add(EntityTypeIds.SPIDER, EntityTypeIds.CAVE_SPIDER);
+        this.tag(ModTags.EntityTypes.ENDER_FRIENDS)
                 .add(EntityTypeIds.ENDERMAN)
-                .add(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE, ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE)
+                .add(ModEntityTypes.ENDERSOUL_CLONE, ModEntityTypes.MUTANT_ENDERMAN)
                 .addOptionalTag("c:bosses");
-        this.tag(EntityTypeTags.CAN_EQUIP_SADDLE).add(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE);
+        this.tag(EntityTypeTags.CAN_EQUIP_SADDLE).add(ModEntityTypes.SPIDER_PIG);
         this.tag("enderzoology:concussion_immune")
-                .add(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE, ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE);
-        this.tag(EntityTypeTags.ARTHROPOD).add(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE);
+                .add(ModEntityTypes.MUTANT_ENDERMAN, ModEntityTypes.ENDERSOUL_CLONE);
+        this.tag(EntityTypeTags.ARTHROPOD).add(ModEntityTypes.SPIDER_PIG);
         this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE)
-                .add(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE)
-                .addTag(ModTags.MUTANTS_ENTITY_TYPE_TAG);
+                .add(ModEntityTypes.SPIDER_PIG)
+                .addTag(ModTags.EntityTypes.MUTANTS);
     }
 }

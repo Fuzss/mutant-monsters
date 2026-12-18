@@ -5,7 +5,7 @@ import fuzs.mutantmonsters.common.MutantMonsters;
 import fuzs.mutantmonsters.common.client.model.EndersoulFragmentModel;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
 import fuzs.mutantmonsters.common.client.renderer.entity.state.EndersoulFragmentRenderState;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import fuzs.mutantmonsters.common.world.entity.EndersoulFragment;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -44,7 +44,7 @@ public class EndersoulFragmentRenderer extends EntityRenderer<EndersoulFragment,
         poseStack.pushPose();
         poseStack.translate(0.0F, -1.9F, 0.0F);
         poseStack.scale(1.6F, 1.6F, 1.6F);
-        RenderType renderType = ModRenderTypes.energySwirl(TEXTURE_LOCATION,
+        RenderType renderType = ModRenderPipelines.energySwirl(TEXTURE_LOCATION,
                 renderState.ageInTicks * 0.008F,
                 renderState.ageInTicks * 0.008F);
         int color = ARGB.colorFromFloat(1.0F, 0.9F, 0.3F, 1.0F);

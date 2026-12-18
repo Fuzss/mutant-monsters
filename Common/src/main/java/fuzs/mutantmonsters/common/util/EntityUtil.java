@@ -1,7 +1,7 @@
 package fuzs.mutantmonsters.common.util;
 
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.mutantmonsters.common.network.ClientboundMutantLevelParticlesMessage;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
@@ -119,7 +119,7 @@ public final class EntityUtil {
             double tempX = entity.getX() + (double) ((random.nextFloat() - 0.5F) * entity.getBbWidth());
             double tempY = entity.getY() + (double) ((random.nextFloat() - 0.5F) * entity.getBbHeight()) + 0.5;
             double tempZ = entity.getZ() + (double) ((random.nextFloat() - 0.5F) * entity.getBbWidth());
-            entity.level().addParticle(ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(), tempX, tempY, tempZ, f, f1, f2);
+            entity.level().addParticle(ModParticleTypes.ENDERSOUL.value(), tempX, tempY, tempZ, f, f1, f2);
         }
     }
 
@@ -182,7 +182,7 @@ public final class EntityUtil {
     public static Optional<Boolean> extractCreeperMinion(CompoundTag tag) {
         if (!tag.isEmpty()) {
             EntityType<?> entityType = tag.read("id", EntityType.CODEC).orElse(null);
-            if (entityType == ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value()) {
+            if (entityType == ModEntityTypes.CREEPER_MINION.value()) {
                 return tag.getBoolean("Powered");
             }
         }

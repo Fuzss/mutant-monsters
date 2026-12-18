@@ -1,7 +1,7 @@
 package fuzs.mutantmonsters.common.client.model.geom;
 
 import fuzs.mutantmonsters.common.MutantMonsters;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;

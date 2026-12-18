@@ -205,26 +205,26 @@ public class MutantSkeletonModel extends EntityModel<MutantSkeletonRenderState> 
         float facePitch = state.xRot * Mth.PI / 180.0F;
         if (state.animation == MutantSkeleton.MELEE_ANIMATION) {
             this.animateMelee(state);
-            float scale = 1.0F - Mth.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
             walkAnim *= scale;
             lowerLegWalk *= scale;
         } else if (state.animation == MutantSkeleton.SHOOT_ANIMATION) {
             this.animateShoot(state, facePitch, faceYaw);
-            float scale = 1.0F - Mth.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
             walkAnim *= scale;
             lowerLegWalk *= scale;
             facePitch *= scale;
             faceYaw *= scale;
         } else if (state.animation == MutantSkeleton.MULTI_SHOT_ANIMATION) {
             this.animateMultiShoot(state, facePitch, faceYaw);
-            float scale = 1.0F - Mth.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.animationTime / 4.0F, 0.0F, 1.0F);
             walkAnim *= scale;
             lowerLegWalk *= scale;
             facePitch *= scale;
             faceYaw *= scale;
         } else if (this.animator.setAnimation(MutantSkeleton.CONSTRICT_RIBS_ANIMATION)) {
             this.animateConstrict(state);
-            float scale = 1.0F - Mth.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
             facePitch *= scale;
             faceYaw *= scale;
         }

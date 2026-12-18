@@ -6,8 +6,8 @@ import fuzs.mutantmonsters.common.client.model.CreeperMinionModel;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
 import fuzs.mutantmonsters.common.client.renderer.entity.CreeperMinionRenderer;
 import fuzs.mutantmonsters.common.client.renderer.entity.state.CreeperMinionRenderState;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
+import fuzs.mutantmonsters.common.init.ModAttachmentTypes;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -62,12 +62,12 @@ public class CreeperMinionOnShoulderLayer extends RenderLayer<AvatarRenderState,
             RenderStateExtraData.set(renderState,
                     LEFT_SHOULDER_CREEPER_MINION_KEY,
                     copyRenderState(avatarRenderState,
-                            ModRegistry.LEFT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE.getOrDefault(entity,
+                            ModAttachmentTypes.LEFT_SHOULDER_CREEPER_MINION.getOrDefault(entity,
                                     Optional.empty())));
             RenderStateExtraData.set(renderState,
                     RIGHT_SHOULDER_CREEPER_MINION_KEY,
                     copyRenderState(avatarRenderState,
-                            ModRegistry.RIGHT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE.getOrDefault(entity,
+                            ModAttachmentTypes.RIGHT_SHOULDER_CREEPER_MINION.getOrDefault(entity,
                                     Optional.empty())));
         }
     }
@@ -125,7 +125,7 @@ public class CreeperMinionOnShoulderLayer extends RenderLayer<AvatarRenderState,
                 OverlayTexture.NO_OVERLAY,
                 avatarRenderState.outlineColor);
         if (renderState.isPowered) {
-            RenderType renderType = ModRenderTypes.energySwirl(PowerableLayer.LIGHTNING_TEXTURE,
+            RenderType renderType = ModRenderPipelines.energySwirl(PowerableLayer.LIGHTNING_TEXTURE,
                     avatarRenderState.ageInTicks * 0.01F,
                     avatarRenderState.ageInTicks * 0.01F);
             int color = ARGB.colorFromFloat(1.0F, 0.5F, 0.5F, 0.5F);

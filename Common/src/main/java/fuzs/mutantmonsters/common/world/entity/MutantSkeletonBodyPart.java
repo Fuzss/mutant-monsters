@@ -1,8 +1,10 @@
 package fuzs.mutantmonsters.common.world.entity;
 
+import fuzs.mutantmonsters.common.init.ModContextKeySets;
+import fuzs.mutantmonsters.common.init.ModEntityDataSerializers;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import fuzs.mutantmonsters.common.init.ModItems;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModLootTables;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -41,7 +43,7 @@ public class MutantSkeletonBodyPart extends Entity implements TraceableEntity {
     static final String TAG_BODY_PART = "BodyPart";
     static final String TAG_DESPAWN_TIMER = "DespawnTimer";
     private static final EntityDataAccessor<BodyPart> DATA_BODY_PART = SynchedEntityData.defineId(MutantSkeletonBodyPart.class,
-            ModRegistry.BODY_PART_ENTITY_DATA_SERIALIZER.value());
+            ModEntityDataSerializers.BODY_PART.value());
 
     private final boolean yawPositive;
     private final boolean pitchPositive;
@@ -60,7 +62,7 @@ public class MutantSkeletonBodyPart extends Entity implements TraceableEntity {
     }
 
     public MutantSkeletonBodyPart(Level level, Mob owner, BodyPart bodyPart) {
-        this(ModEntityTypes.BODY_PART_ENTITY_TYPE.value(), level);
+        this(ModEntityTypes.BODY_PART.value(), level);
         this.owner = owner;
         this.setBodyPart(bodyPart);
         this.setPos(owner.getX(), owner.getY() + 3.2F * (0.25F + this.random.nextFloat() * 0.5F), owner.getZ());
@@ -164,7 +166,7 @@ public class MutantSkeletonBodyPart extends Entity implements TraceableEntity {
             ResourceKey<LootTable> resourceKey = this.getItemPartLootTableId();
             LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceKey);
             LootParams lootParams = new LootParams.Builder(serverLevel).withParameter(LootContextParams.THIS_ENTITY,
-                    this).create(ModRegistry.BODY_PART_LOOT_CONTEXT_PARAM_SET.value());
+                    this).create(ModContextKeySets.BODY_PART.value());
             List<ItemStack> list = lootTable.getRandomItems(lootParams);
             for (ItemStack item : list) {
                 if (!item.isEmpty()) {
@@ -181,7 +183,7 @@ public class MutantSkeletonBodyPart extends Entity implements TraceableEntity {
     }
 
     private boolean canHarm(Entity entity) {
-        return entity.isPickable() && !entity.is(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value());
+        return entity.isPickable() && !entity.is(ModEntityTypes.MUTANT_SKELETON.value());
     }
 
     @Override
@@ -260,12 +262,12 @@ public class MutantSkeletonBodyPart extends Entity implements TraceableEntity {
     }
 
     public enum BodyPartGroup {
-        PELVIS(() -> ModItems.MUTANT_SKELETON_PELVIS_ITEM, () -> ModRegistry.MUTANT_SKELETON_PELVIS_LOOT_TABLE),
-        RIB(() -> ModItems.MUTANT_SKELETON_RIB_ITEM, () -> ModRegistry.MUTANT_SKELETON_RIB_LOOT_TABLE),
-        SKULL(() -> ModItems.MUTANT_SKELETON_SKULL_ITEM, () -> ModRegistry.MUTANT_SKELETON_SKULL_LOOT_TABLE),
-        LIMB(() -> ModItems.MUTANT_SKELETON_LIMB_ITEM, () -> ModRegistry.MUTANT_SKELETON_LIMB_LOOT_TABLE),
-        SHOULDER(() -> ModItems.MUTANT_SKELETON_SHOULDER_PAD_ITEM,
-                () -> ModRegistry.MUTANT_SKELETON_SHOULDER_PAD_LOOT_TABLE);
+        PELVIS(() -> ModItems.MUTANT_SKELETON_PELVIS, () -> ModLootTables.MUTANT_SKELETON_PELVIS),
+        RIB(() -> ModItems.MUTANT_SKELETON_RIB, () -> ModLootTables.MUTANT_SKELETON_RIB),
+        SKULL(() -> ModItems.MUTANT_SKELETON_SKULL, () -> ModLootTables.MUTANT_SKELETON_SKULL),
+        LIMB(() -> ModItems.MUTANT_SKELETON_LIMB, () -> ModLootTables.MUTANT_SKELETON_LIMB),
+        SHOULDER(() -> ModItems.MUTANT_SKELETON_SHOULDER_PAD,
+                () -> ModLootTables.MUTANT_SKELETON_SHOULDER_PAD);
 
         public final Supplier<Holder.Reference<Item>> item;
         public final Supplier<ResourceKey<LootTable>> lootTable;

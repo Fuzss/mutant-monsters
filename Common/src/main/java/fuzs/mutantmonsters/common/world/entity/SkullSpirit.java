@@ -1,7 +1,7 @@
 package fuzs.mutantmonsters.common.world.entity;
 
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.mutantmonsters.common.world.effect.ChemicalXMobEffect;
 import fuzs.mutantmonsters.common.world.level.MutatedExplosionHelper;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
@@ -47,7 +47,7 @@ public class SkullSpirit extends Entity {
     }
 
     public SkullSpirit(Level level, Mob target, @Nullable UUID conversionStarter) {
-        this(ModEntityTypes.SKULL_SPIRIT_ENTITY_TYPE.value(), level);
+        this(ModEntityTypes.SKULL_SPIRIT.value(), level);
         this.setTarget(target);
         this.conversionStarter = conversionStarter;
     }
@@ -153,7 +153,7 @@ public class SkullSpirit extends Entity {
                     double x = this.random.nextGaussian() * 0.02;
                     double y = this.random.nextGaussian() * 0.02;
                     double z = this.random.nextGaussian() * 0.02;
-                    this.level().addParticle(ModRegistry.SKULL_SPIRIT_PARTICLE_TYPE.value(), posX, posY, posZ, x, y, z);
+                    this.level().addParticle(ModParticleTypes.SKULL_SPIRIT.value(), posX, posY, posZ, x, y, z);
                 }
             } else {
                 this.xo = this.getX();
@@ -182,7 +182,7 @@ public class SkullSpirit extends Entity {
                     float yy = (this.random.nextFloat() - 0.5F) * 1.2F;
                     float zz = (this.random.nextFloat() - 0.5F) * 1.2F;
                     this.level()
-                            .addParticle(ModRegistry.SKULL_SPIRIT_PARTICLE_TYPE.value(),
+                            .addParticle(ModParticleTypes.SKULL_SPIRIT.value(),
                                     this.getX() + (double) xx,
                                     this.getY() + (double) yy,
                                     this.getZ() + (double) zz,

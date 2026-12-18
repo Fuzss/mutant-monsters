@@ -9,8 +9,9 @@ import fuzs.mutantmonsters.common.data.loot.ModBodyPartLootProvider;
 import fuzs.mutantmonsters.common.data.loot.ModEntityLootProvider;
 import fuzs.mutantmonsters.common.data.loot.ModEntityTypeLootProvider;
 import fuzs.mutantmonsters.common.data.tags.*;
+import fuzs.mutantmonsters.common.init.ModContextKeySets;
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
 import fuzs.mutantmonsters.neoforge.init.NeoForgeModRegistry;
 import fuzs.mutantmonsters.common.world.entity.mutant.MutantSkeleton;
 import fuzs.mutantmonsters.common.world.entity.mutant.MutantZombie;
@@ -32,9 +33,9 @@ public class MutantMonstersNeoForge {
         ModConstructor.construct(MutantMonsters.MOD_ID, MutantMonsters::new);
         registerLoadingHandlers(modContainer.getEventBus());
         DataProviderBuilder.of(MutantMonsters.MOD_ID)
-                .addWorldBootstrap(Registries.DAMAGE_TYPE, ModRegistry::bootstrapDamageTypes)
+                .addWorldBootstrap(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
-                .addLootProvider(ModBodyPartLootProvider::new, ModRegistry.BODY_PART_LOOT_CONTEXT_PARAM_SET)
+                .addLootProvider(ModBodyPartLootProvider::new, ModContextKeySets.BODY_PART)
                 .addLootProvider(ModEntityLootProvider::new, LootContextParamSets.ENTITY)
                 .addLootProvider(ModEntityTypeLootProvider::new, LootContextParamSets.ENTITY)
                 .addProvider(ModBiomeTagsProvider::new,
@@ -49,9 +50,9 @@ public class MutantMonstersNeoForge {
 
     private static void registerLoadingHandlers(IEventBus eventBus) {
         eventBus.addListener((final EntityAttributeCreationEvent evt) -> {
-            evt.put(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(),
+            evt.put(ModEntityTypes.MUTANT_SKELETON.value(),
                     MutantSkeleton.createAttributes().add(NeoForgeMod.SWIM_SPEED, 5.0).build());
-            evt.put(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(),
+            evt.put(ModEntityTypes.MUTANT_ZOMBIE.value(),
                     MutantZombie.createAttributes().add(NeoForgeMod.SWIM_SPEED, 4.0).build());
         });
     }

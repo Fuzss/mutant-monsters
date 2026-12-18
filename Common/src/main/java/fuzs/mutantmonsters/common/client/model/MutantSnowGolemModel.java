@@ -198,7 +198,7 @@ public class MutantSnowGolemModel extends EntityModel<MutantSnowGolemRenderState
         float facePitch = state.xRot * Mth.PI / 180.0F;
         if (state.isThrowing()) {
             this.animateThrow(state);
-            float scale = 1.0F - Mth.clamp(state.throwingTime / 4.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.throwingTime / 4.0F, 0.0F, 1.0F);
             walkAnim *= scale;
         }
 

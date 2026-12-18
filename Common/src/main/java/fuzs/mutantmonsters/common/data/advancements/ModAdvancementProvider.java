@@ -57,7 +57,7 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
         HolderGetter<Item> itemLookup = this.output.lookup(Registries.ITEM);
         HolderGetter<EntityType<?>> entityTypeLookup = this.output.lookup(Registries.ENTITY_TYPE);
         AdvancementHolder root = Advancement.Builder.advancement()
-                .display(display(new ItemStackTemplate(ModItems.ENDERSOUL_HAND_ITEM.value()),
+                .display(display(new ItemStackTemplate(ModItems.ENDERSOUL_HAND.value()),
                         ROOT_ADVANCEMENT.id())
                         .setBackground(Identifier.withDefaultNamespace("gui/advancements/backgrounds/stone"))
                         .setType(AdvancementType.TASK)
@@ -65,10 +65,10 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                         .build())
                 .addCriterion("killed_something",
                         KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-                                .of(entityTypeLookup, ModTags.MUTANTS_ENTITY_TYPE_TAG)))
+                                .of(entityTypeLookup, ModTags.EntityTypes.MUTANTS)))
                 .addCriterion("killed_by_something",
                         KilledTrigger.TriggerInstance.entityKilledPlayer(EntityPredicate.Builder.entity()
-                                .of(entityTypeLookup, ModTags.MUTANTS_ENTITY_TYPE_TAG)))
+                                .of(entityTypeLookup, ModTags.EntityTypes.MUTANTS)))
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .save(this.output, ROOT_ADVANCEMENT.name());
         AdvancementHolder burnZombieBurn = Advancement.Builder.advancement()
@@ -79,14 +79,14 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                         PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item()
                                         .of(itemLookup, Items.FLINT_AND_STEEL, Items.FIRE_CHARGE),
                                 Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
-                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value())))))
+                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_ZOMBIE.value())))))
                 .save(this.output, BURN_ZOMBIE_BURN_ADVANCEMENT.name());
         AdvancementHolder gunpowderSpice = Advancement.Builder.advancement()
                 .display(display(new ItemStackTemplate(Items.GUNPOWDER), GUNPOWDER_SPICE_ADVANCEMENT.id()).build())
                 .parent(root)
                 .addCriterion("obtained_chemical_x",
                         InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item()
-                                .of(itemLookup, ModItems.CHEMICAL_X_ITEM.value())))
+                                .of(itemLookup, ModItems.CHEMICAL_X.value())))
                 .save(this.output, GUNPOWDER_SPICE_ADVANCEMENT.name());
         AdvancementHolder frostyTheSnowGolem = Advancement.Builder.advancement()
                 .display(display(new ItemStackTemplate(Items.JACK_O_LANTERN),
@@ -94,28 +94,28 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                 .parent(gunpowderSpice)
                 .addCriterion("created_mutant_snow_golem",
                         SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity()
-                                .of(entityTypeLookup, ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value())))
+                                .of(entityTypeLookup, ModEntityTypes.MUTANT_SNOW_GOLEM.value())))
                 .save(this.output, FROSTY_THE_SNOW_GOLEM_ADVANCEMENT.name());
         AdvancementHolder hulkSmash = Advancement.Builder.advancement()
-                .display(display(new ItemStackTemplate(ModItems.HULK_HAMMER_ITEM.value()),
+                .display(display(new ItemStackTemplate(ModItems.HULK_HAMMER.value()),
                         HULK_SMASH_ADVANCEMENT.id()).setType(AdvancementType.GOAL).build())
                 .parent(burnZombieBurn)
                 .addCriterion("killed_mutant_zombie",
                         KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value()),
+                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_ZOMBIE.value()),
                                 DamageSourcePredicate.Builder.damageType()
                                         .direct(EntityPredicate.Builder.entity()
                                                 .equipment(EntityEquipmentPredicate.Builder.equipment()
                                                         .mainhand(ItemPredicate.Builder.item()
-                                                                .of(itemLookup, ModItems.HULK_HAMMER_ITEM.value()))))))
+                                                                .of(itemLookup, ModItems.HULK_HAMMER.value()))))))
                 .save(this.output, HULK_SMASH_ADVANCEMENT.name());
         AdvancementHolder noBonesAboutIt = Advancement.Builder.advancement()
-                .display(display(new ItemStackTemplate(ModItems.MUTANT_SKELETON_SKULL_ITEM.value()),
+                .display(display(new ItemStackTemplate(ModItems.MUTANT_SKELETON_SKULL.value()),
                         NO_BONES_ABOUT_IT_ADVANCEMENT.id()).setType(AdvancementType.GOAL).build())
                 .parent(root)
                 .addCriterion("killed_mutant_skeleton",
                         KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value()),
+                                        .of(entityTypeLookup, ModEntityTypes.MUTANT_SKELETON.value()),
                                 DamageSourcePredicate.Builder.damageType()
                                         .tag(TagPredicate.is(this.damageTypes, DamageTypeTags.IS_PROJECTILE))
                                         .direct(EntityPredicate.Builder.entity()
@@ -126,30 +126,30 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                                                 .equipment(EntityEquipmentPredicate.Builder.equipment()
                                                         .head(ItemPredicate.Builder.item()
                                                                 .of(itemLookup,
-                                                                        ModItems.MUTANT_SKELETON_SKULL_ITEM.value()))
+                                                                        ModItems.MUTANT_SKELETON_SKULL.value()))
                                                         .chest(ItemPredicate.Builder.item()
                                                                 .of(itemLookup,
-                                                                        ModItems.MUTANT_SKELETON_CHESTPLATE_ITEM.value()))
+                                                                        ModItems.MUTANT_SKELETON_CHESTPLATE.value()))
                                                         .legs(ItemPredicate.Builder.item()
                                                                 .of(itemLookup,
-                                                                        ModItems.MUTANT_SKELETON_LEGGINGS_ITEM.value()))
+                                                                        ModItems.MUTANT_SKELETON_LEGGINGS.value()))
                                                         .feet(ItemPredicate.Builder.item()
                                                                 .of(itemLookup,
-                                                                        ModItems.MUTANT_SKELETON_BOOTS_ITEM.value()))))))
+                                                                        ModItems.MUTANT_SKELETON_BOOTS.value()))))))
                 .save(this.output, NO_BONES_ABOUT_IT_ADVANCEMENT.name());
         AdvancementHolder spiderPigSpiderPig = Advancement.Builder.advancement()
                 .display(display(new ItemStackTemplate(Items.COBWEB), SPIDER_PIG_SPIDER_PIG_ADVANCEMENT.id()).build())
                 .parent(gunpowderSpice)
                 .addCriterion("created_spider_pig",
                         SummonedEntityTrigger.TriggerInstance.summonedEntity(EntityPredicate.Builder.entity()
-                                .of(entityTypeLookup, ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value())))
+                                .of(entityTypeLookup, ModEntityTypes.SPIDER_PIG.value())))
                 .save(this.output, SPIDER_PIG_SPIDER_PIG_ADVANCEMENT.name());
         AdvancementHolder youDaBomby = Advancement.Builder.advancement()
                 .display(display(new ItemStackTemplate(Items.CREEPER_HEAD), YOU_DA_BOMBY_ADVANCEMENT.id()).build())
                 .parent(root)
                 .addCriterion("tamed_creeper_minion",
                         TameAnimalTrigger.TriggerInstance.tamedAnimal(EntityPredicate.Builder.entity()
-                                .of(entityTypeLookup, ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value())))
+                                .of(entityTypeLookup, ModEntityTypes.CREEPER_MINION.value())))
                 .save(this.output, YOU_DA_BOMBY_ADVANCEMENT.name());
     }
 }

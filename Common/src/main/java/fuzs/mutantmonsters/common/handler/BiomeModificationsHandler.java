@@ -9,7 +9,7 @@ import fuzs.puzzleslib.common.api.biome.v2.BiomeTransformer;
 import fuzs.puzzleslib.common.api.biome.v2.SpawnerDataBuilder;
 import fuzs.puzzleslib.common.api.core.v1.context.BiomeTransformationsContext;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -26,33 +26,33 @@ public final class BiomeModificationsHandler {
 
     public static void onRegisterBiomeTransformations(BiomeTransformationsContext context) {
         registerMutantSpawn(context,
-                ModTags.WITHOUT_MUTANT_CREEPER_SPAWNS_BIOME_TAG,
+                ModTags.Biomes.WITHOUT_MUTANT_CREEPER_SPAWNS,
                 () -> MutantMonsters.CONFIG.get(CommonConfig.class).mutantCreeperSpawnWeight,
                 EntityTypes.CREEPER.builtInRegistryHolder(),
-                ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE);
+                ModEntityTypes.MUTANT_CREEPER);
         registerMutantSpawn(context,
-                ModTags.WITHOUT_MUTANT_ENDERMAN_SPAWNS_BIOME_TAG,
+                ModTags.Biomes.WITHOUT_MUTANT_ENDERMAN_SPAWNS,
                 () -> MutantMonsters.CONFIG.get(CommonConfig.class).mutantEndermanSpawnWeight,
                 EntityTypes.ENDERMAN.builtInRegistryHolder(),
-                ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE);
+                ModEntityTypes.MUTANT_ENDERMAN);
         registerMutantSpawn(context,
-                ModTags.WITHOUT_MUTANT_SKELETON_SPAWNS_BIOME_TAG,
+                ModTags.Biomes.WITHOUT_MUTANT_SKELETON_SPAWNS,
                 () -> MutantMonsters.CONFIG.get(CommonConfig.class).mutantSkeletonSpawnWeight,
                 EntityTypes.SKELETON.builtInRegistryHolder(),
-                ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE);
+                ModEntityTypes.MUTANT_SKELETON);
         registerMutantSpawn(context,
-                ModTags.WITHOUT_MUTANT_ZOMBIE_SPAWNS_BIOME_TAG,
+                ModTags.Biomes.WITHOUT_MUTANT_ZOMBIE_SPAWNS,
                 () -> MutantMonsters.CONFIG.get(CommonConfig.class).mutantZombieSpawnWeight,
                 EntityTypes.ZOMBIE.builtInRegistryHolder(),
-                ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE);
+                ModEntityTypes.MUTANT_ZOMBIE);
     }
 
     private static void registerMutantSpawn(BiomeTransformationsContext context, TagKey<Biome> withoutSpawnsTag, Supplier<Double> spawnWeightSupplier, Holder.Reference<? extends EntityType<?>> vanillaEntityType, Holder.Reference<? extends EntityType<?>> mutantEntityType) {
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess registryAccess, Holder<Biome> biome) -> {
                     return !biome.is(withoutSpawnsTag);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess registryAccess, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     Fraction spawnWeight = getSpawnWeight(spawnWeightSupplier);
                     SpawnerDataBuilder.create(transformation.mobSpawns(), vanillaEntityType.value())
                             .setWeight(spawnWeight)

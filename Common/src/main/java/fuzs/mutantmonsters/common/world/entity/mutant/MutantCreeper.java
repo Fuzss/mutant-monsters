@@ -1,7 +1,7 @@
 package fuzs.mutantmonsters.common.world.entity.mutant;
 
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModLootTables;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.CreeperMinion;
@@ -162,7 +162,7 @@ public class MutantCreeper extends MutantMonster {
             entity.dropFromLootTable(level,
                     damageSource,
                     false,
-                    ModRegistry.CHARGED_MUTANT_CREEPER_LOOT_TABLE,
+                    ModLootTables.CHARGED_MUTANT_CREEPER,
                     (ItemStack itemStack) -> {
                         entity.spawnAtLocation(level, itemStack);
                     });
@@ -243,7 +243,7 @@ public class MutantCreeper extends MutantMonster {
                 this.level()
                         .playSound(null,
                                 this,
-                                ModSoundEvents.ENTITY_MUTANT_CREEPER_PRIMED_SOUND_EVENT.value(),
+                                ModSoundEvents.ENTITY_MUTANT_CREEPER_PRIMED.value(),
                                 this.getSoundSource(),
                                 2.0F,
                                 this.getVoicePitch());
@@ -282,7 +282,7 @@ public class MutantCreeper extends MutantMonster {
             serverLevel.broadcastEntityEvent(this, EntityEvent.DEATH);
             serverLevel.playSound(null,
                     this,
-                    ModSoundEvents.ENTITY_MUTANT_CREEPER_DEATH_SOUND_EVENT.value(),
+                    ModSoundEvents.ENTITY_MUTANT_CREEPER_DEATH.value(),
                     this.getSoundSource(),
                     2.0F,
                     1.0F);
@@ -347,17 +347,17 @@ public class MutantCreeper extends MutantMonster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_MUTANT_CREEPER_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_CREEPER_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_MUTANT_CREEPER_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_CREEPER_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_MUTANT_CREEPER_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_CREEPER_HURT.value();
     }
 
     @Override
@@ -450,7 +450,7 @@ public class MutantCreeper extends MutantMonster {
             MutantCreeper.this.getNavigation().stop();
             int i = MutantCreeper.this.chargeTime % 20;
             if (i == 0) {
-                MutantCreeper.this.playSound(ModSoundEvents.ENTITY_MUTANT_CREEPER_CHARGE_SOUND_EVENT.value(),
+                MutantCreeper.this.playSound(ModSoundEvents.ENTITY_MUTANT_CREEPER_CHARGE.value(),
                         0.6F,
                         0.7F + MutantCreeper.this.random.nextFloat() * 0.6F);
             }
@@ -504,7 +504,7 @@ public class MutantCreeper extends MutantMonster {
         public void start() {
             for (int i = (int) Math.ceil(
                     (double) (MutantCreeper.this.getHealth() / MutantCreeper.this.getMaxHealth()) * 4.0); i > 0; --i) {
-                CreeperMinion minion = ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value()
+                CreeperMinion minion = ModEntityTypes.CREEPER_MINION.value()
                         .create(MutantCreeper.this.level(), EntitySpawnReason.MOB_SUMMONED);
                 double x = MutantCreeper.this.getX() + (double) MutantCreeper.this.random.nextFloat()
                         - (double) MutantCreeper.this.random.nextFloat();

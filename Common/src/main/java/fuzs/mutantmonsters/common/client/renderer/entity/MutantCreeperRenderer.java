@@ -10,7 +10,6 @@ import fuzs.mutantmonsters.common.world.entity.mutant.MutantCreeper;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 public class MutantCreeperRenderer extends MobRenderer<MutantCreeper, MutantCreeperRenderState, MutantCreeperModel> {
     public static final Identifier TEXTURE_LOCATION = MutantMonsters.id("textures/entity/mutant_creeper.png");
@@ -44,7 +43,7 @@ public class MutantCreeperRenderer extends MobRenderer<MutantCreeper, MutantCree
     protected float getWhiteOverlayProgress(MutantCreeperRenderState renderState) {
         return renderState.isJumpAttacking && renderState.deathTime == 0 ?
                 ((int) (renderState.overlayColor * 10.0F) % 2 == 0 ? 0.0F :
-                        Mth.clamp(renderState.overlayColor, 0.5F, 1.0F)) : renderState.overlayColor;
+                        Math.clamp(renderState.overlayColor, 0.5F, 1.0F)) : renderState.overlayColor;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.world.entity.mutant;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.MutantSkeletonBodyPart;
@@ -155,7 +155,7 @@ public class MutantSkeleton extends MutantMonster implements AnimatedEntity {
             for (LivingEntity livingEntity : serverLevel.getEntitiesOfClass(LivingEntity.class,
                     this.getBoundingBox().inflate(3.0, 2.0, 3.0))) {
                 DamageSource damageSource = DamageHelper.damageSource(serverLevel,
-                        ModRegistry.MUTANT_SKELETON_SHATTER_DAMAGE_TYPE,
+                        ModDamageTypes.MUTANT_SKELETON_SHATTER,
                         this);
                 livingEntity.hurtServer(serverLevel, damageSource, 7.0F);
             }
@@ -175,22 +175,22 @@ public class MutantSkeleton extends MutantMonster implements AnimatedEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_MUTANT_SKELETON_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_SKELETON_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_MUTANT_SKELETON_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_SKELETON_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_MUTANT_SKELETON_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_SKELETON_DEATH.value();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(ModSoundEvents.ENTITY_MUTANT_SKELETON_STEP_SOUND_EVENT.value(), 0.15F, 1.0F);
+        this.playSound(ModSoundEvents.ENTITY_MUTANT_SKELETON_STEP.value(), 0.15F, 1.0F);
     }
 
     static class MultiShotGoal extends AnimationGoal<MutantSkeleton> {

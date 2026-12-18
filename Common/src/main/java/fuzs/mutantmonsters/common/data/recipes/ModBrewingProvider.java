@@ -35,10 +35,10 @@ public class ModBrewingProvider extends AbstractBrewingProvider {
 
     @Override
     protected void buildMixes() {
-        this.buildChemicalXMix(ModItems.ENDERSOUL_HAND_ITEM.value());
-        this.buildChemicalXMix(ModItems.HULK_HAMMER_ITEM.value());
-        this.buildChemicalXMix(ModItems.CREEPER_SHARD_ITEM.value());
-        this.buildChemicalXMix(ModItems.MUTANT_SKELETON_SKULL_ITEM.value());
+        this.buildChemicalXMix(ModItems.ENDERSOUL_HAND.value());
+        this.buildChemicalXMix(ModItems.HULK_HAMMER.value());
+        this.buildChemicalXMix(ModItems.CREEPER_SHARD.value());
+        this.buildChemicalXMix(ModItems.MUTANT_SKELETON_SKULL.value());
     }
 
     protected void buildChemicalXMix(Item reagent) {
@@ -58,7 +58,7 @@ public class ModBrewingProvider extends AbstractBrewingProvider {
     }
 
     private static ItemStackTemplate chemicalXOutput() {
-        return new ItemStackTemplate(ModItems.CHEMICAL_X_ITEM,
+        return new ItemStackTemplate(ModItems.CHEMICAL_X,
                 1,
                 DataComponentPatch.builder()
                         .set(DataComponents.POTION_CONTENTS, ChemicalXItem.getPotionContents())

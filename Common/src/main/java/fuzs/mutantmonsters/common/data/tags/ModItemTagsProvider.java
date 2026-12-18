@@ -19,27 +19,27 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ItemTags.BREWING_POTION_INPUTS).add(ModItems.CHEMICAL_X_ITEM);
-        this.tag(ItemTags.HEAD_ARMOR).add(ModItems.MUTANT_SKELETON_SKULL_ITEM);
-        this.tag(ItemTags.CHEST_ARMOR).add(ModItems.MUTANT_SKELETON_CHESTPLATE_ITEM);
-        this.tag(ItemTags.LEG_ARMOR).add(ModItems.MUTANT_SKELETON_LEGGINGS_ITEM);
-        this.tag(ItemTags.FOOT_ARMOR).add(ModItems.MUTANT_SKELETON_BOOTS_ITEM);
+        this.tag(ItemTags.BREWING_POTION_INPUTS).add(ModItems.CHEMICAL_X);
+        this.tag(ItemTags.HEAD_ARMOR).add(ModItems.MUTANT_SKELETON_SKULL);
+        this.tag(ItemTags.CHEST_ARMOR).add(ModItems.MUTANT_SKELETON_CHESTPLATE);
+        this.tag(ItemTags.LEG_ARMOR).add(ModItems.MUTANT_SKELETON_LEGGINGS);
+        this.tag(ItemTags.FOOT_ARMOR).add(ModItems.MUTANT_SKELETON_BOOTS);
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)
-                .add(ModItems.CREEPER_SHARD_ITEM,
-                        ModItems.HULK_HAMMER_ITEM,
-                        ModItems.ENDERSOUL_HAND_ITEM,
-                        ModItems.MUTANT_SKELETON_SKULL_ITEM,
-                        ModItems.ENDERSOUL_HAND_ITEM);
-        this.tag(ItemTags.SKULLS).add(ModItems.MUTANT_SKELETON_SKULL_ITEM);
-        this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(ModItems.HULK_HAMMER_ITEM);
-        this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ModItems.HULK_HAMMER_ITEM);
+                .add(ModItems.CREEPER_SHARD,
+                        ModItems.HULK_HAMMER,
+                        ModItems.ENDERSOUL_HAND,
+                        ModItems.MUTANT_SKELETON_SKULL,
+                        ModItems.ENDERSOUL_HAND);
+        this.tag(ItemTags.SKULLS).add(ModItems.MUTANT_SKELETON_SKULL);
+        this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(ModItems.HULK_HAMMER);
+        this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ModItems.HULK_HAMMER);
         this.tag(ItemTags.TRIMMABLE_ARMOR)
-                .remove(ModItems.MUTANT_SKELETON_SKULL_ITEM,
-                        ModItems.MUTANT_SKELETON_CHESTPLATE_ITEM,
-                        ModItems.MUTANT_SKELETON_LEGGINGS_ITEM,
-                        ModItems.MUTANT_SKELETON_BOOTS_ITEM);
-        this.tag(ModTags.REPAIRS_SKELETON_ARMOR_ITEM_TAG).add(BlockItemIds.BONE_BLOCK.item());
-        this.tag(ModTags.SPIDER_PIG_FOOD_ITEM_TAG)
+                .remove(ModItems.MUTANT_SKELETON_SKULL,
+                        ModItems.MUTANT_SKELETON_CHESTPLATE,
+                        ModItems.MUTANT_SKELETON_LEGGINGS,
+                        ModItems.MUTANT_SKELETON_BOOTS);
+        this.tag(ModTags.Items.REPAIRS_SKELETON_ARMOR).add(BlockItemIds.BONE_BLOCK.item());
+        this.tag(ModTags.Items.SPIDER_PIG_FOOD)
                 .add(BlockItemIds.CARROT_CROP.item(),
                         BlockItemIds.POTATO_CROP.item(),
                         ItemIds.BEETROOT,

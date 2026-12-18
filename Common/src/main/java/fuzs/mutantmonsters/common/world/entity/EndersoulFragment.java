@@ -1,8 +1,8 @@
 package fuzs.mutantmonsters.common.world.entity;
 
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import fuzs.mutantmonsters.common.init.ModItems;
-import fuzs.mutantmonsters.common.init.ModRegistry;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.mutant.MutantEnderman;
@@ -48,12 +48,12 @@ public class EndersoulFragment extends Entity implements TraceableEntity {
     }
 
     public EndersoulFragment(Level level, MutantEnderman mutantEnderman) {
-        this(ModEntityTypes.ENDERSOUL_FRAGMENT_ENTITY_TYPE.value(), level, mutantEnderman);
+        this(ModEntityTypes.ENDERSOUL_FRAGMENT.value(), level, mutantEnderman);
     }
 
     public static boolean isProtected(Entity entity) {
         return entity instanceof LivingEntity livingEntity
-                && livingEntity.isHolding(ModItems.ENDERSOUL_HAND_ITEM.value());
+                && livingEntity.isHolding(ModItems.ENDERSOUL_HAND.value());
     }
 
     private void setExplodeTick(int explodeTick) {
@@ -176,7 +176,7 @@ public class EndersoulFragment extends Entity implements TraceableEntity {
     }
 
     private void explode(ServerLevel serverLevel) {
-        this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_FRAGMENT_EXPLODE_SOUND_EVENT.value(),
+        this.playSound(ModSoundEvents.ENTITY_ENDERSOUL_FRAGMENT_EXPLODE.value(),
                 1.0F,
                 (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
         serverLevel.broadcastEntityEvent(this, EntityEvent.DEATH);
@@ -197,7 +197,7 @@ public class EndersoulFragment extends Entity implements TraceableEntity {
 
                 if (hitChance) {
                     DamageSource damageSource = DamageHelper.damageSource(serverLevel,
-                            ModRegistry.ENDERSOUL_FRAGMENT_EXPLOSION_DAMAGE_TYPE,
+                            ModDamageTypes.ENDERSOUL_FRAGMENT_EXPLOSION,
                             this,
                             this.getOwner());
                     entity.hurtServer(serverLevel, damageSource, 1.0F);

@@ -1,23 +1,27 @@
 package fuzs.mutantmonsters.common.client;
 
-import fuzs.mutantmonsters.common.MutantMonsters;
 import fuzs.mutantmonsters.common.client.model.*;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
 import fuzs.mutantmonsters.common.client.particle.EndersoulParticle;
 import fuzs.mutantmonsters.common.client.particle.SkullSpiritParticle;
 import fuzs.mutantmonsters.common.client.renderer.entity.*;
 import fuzs.mutantmonsters.common.client.renderer.entity.layers.CreeperMinionOnShoulderLayer;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import fuzs.mutantmonsters.common.client.renderer.special.EndersoulHandSpecialRenderer;
+import fuzs.mutantmonsters.common.init.ModBlockEntityTypes;
+import fuzs.mutantmonsters.common.init.ModBlocks;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
+import fuzs.mutantmonsters.common.init.ModSkullBlockTypes;
 import fuzs.mutantmonsters.common.world.item.ArmorBlockItem;
 import fuzs.mutantmonsters.common.world.item.SkeletonArmorItem;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.core.v1.context.*;
+import fuzs.puzzleslib.common.api.client.core.v2.context.RenderPipelinesContext;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.AddLivingEntityRenderLayersCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ExtractEntityRenderStateCallback;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ItemTooltipRegistry;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.monster.creeper.CreeperModel;
@@ -52,42 +56,28 @@ public class MutantMonstersClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModEntityTypes.BODY_PART_ENTITY_TYPE.value(), BodyPartRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value(), CreeperMinionRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CREEPER_MINION_EGG_ENTITY_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerEntityRenderer(ModEntityTypes.BODY_PART, BodyPartRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.CREEPER_MINION, CreeperMinionRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.CREEPER_MINION_EGG,
                 CreeperMinionEggRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value(), EndersoulCloneRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ENDERSOUL_FRAGMENT_ENTITY_TYPE.value(),
-                EndersoulFragmentRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_ARROW_ENTITY_TYPE.value(), MutantArrowRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(), MutantCreeperRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(), MutantEndermanRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(), MutantSkeletonRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value(),
-                MutantSnowGolemRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(), MutantZombieRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SKULL_SPIRIT_ENTITY_TYPE.value(), SkullSpiritRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(), SpiderPigRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.THROWABLE_BLOCK_ENTITY_TYPE.value(), ThrowableBlockRenderer::new);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.SKULL_BLOCK_ENTITY_TYPE.value(), SkullBlockRenderer::new);
-    }
-
-    @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerSpecialModelRenderer(MutantMonsters.id("endersoul_hand"),
+        context.registerEntityRenderer(ModEntityTypes.ENDERSOUL_CLONE, EndersoulCloneRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.ENDERSOUL_FRAGMENT, EndersoulFragmentRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_ARROW, MutantArrowRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_CREEPER, MutantCreeperRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_ENDERMAN, MutantEndermanRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_SKELETON, MutantSkeletonRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_SNOW_GOLEM, MutantSnowGolemRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MUTANT_ZOMBIE, MutantZombieRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SKULL_SPIRIT, SkullSpiritRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SPIDER_PIG, SpiderPigRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.THROWABLE_BLOCK, ThrowableBlockRenderer::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.SKULL, SkullBlockRenderer::new);
+        context.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                "endersoul_hand",
                 EndersoulHandSpecialRenderer.Unbaked.MAP_CODEC);
-    }
-
-    @Override
-    public void onRegisterParticleProviders(ParticleProvidersContext context) {
-        context.registerParticleProvider(ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(), EndersoulParticle.Factory::new);
-        context.registerParticleProvider(ModRegistry.SKULL_SPIRIT_PARTICLE_TYPE.value(),
-                SkullSpiritParticle.Factory::new);
+        context.registerParticleProvider(ModParticleTypes.ENDERSOUL, EndersoulParticle.Factory::new);
+        context.registerParticleProvider(ModParticleTypes.SKULL_SPIRIT, SkullSpiritParticle.Factory::new);
     }
 
     @Override
@@ -138,7 +128,7 @@ public class MutantMonstersClient implements ClientModConstructor {
 
     @Override
     public void onRegisterSkullRenderers(SkullRenderersContext context) {
-        context.registerSkullRenderer(ModRegistry.MUTANT_SKELETON_SKULL_TYPE,
+        context.registerSkullRenderer(ModSkullBlockTypes.MUTANT_SKELETON_SKULL,
                 MutantSkeletonRenderer.TEXTURE_LOCATION,
                 (EntityModelSet entityModelSet) -> {
                     return new SkullModel(entityModelSet.bakeLayer(ModModelLayers.MUTANT_SKELETON_SKULL));
@@ -147,28 +137,27 @@ public class MutantMonstersClient implements ClientModConstructor {
 
     @Override
     public void onRegisterEntitySpectatorShaders(EntitySpectatorShadersContext context) {
-        context.registerSpectatorShader(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value(),
+        context.registerSpectatorShader(ModEntityTypes.CREEPER_MINION.value(),
                 Identifier.withDefaultNamespace("shaders/post/creeper.json"));
-        context.registerSpectatorShader(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(),
+        context.registerSpectatorShader(ModEntityTypes.MUTANT_CREEPER.value(),
                 Identifier.withDefaultNamespace("shaders/post/creeper.json"));
-        context.registerSpectatorShader(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value(),
+        context.registerSpectatorShader(ModEntityTypes.ENDERSOUL_CLONE.value(),
                 Identifier.withDefaultNamespace("shaders/post/invert.json"));
-        context.registerSpectatorShader(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(),
+        context.registerSpectatorShader(ModEntityTypes.MUTANT_ENDERMAN.value(),
                 Identifier.withDefaultNamespace("shaders/post/invert.json"));
     }
 
     @Override
     public void onRegisterRenderPipelines(RenderPipelinesContext context) {
-        context.registerPipeline(ModRenderTypes.ENERGY_SWIRL);
-        context.registerOitPipelineSet(ModRenderTypes.OIT_ENERGY_SWIRL);
+        context.registerOitPipeline(ModRenderPipelines::energySwirlPipeline);
     }
 
     @Override
     public void onRegisterBuiltInBlockModels(BuiltInBlockModelsContext context) {
         createMobHeads(context,
-                ModRegistry.MUTANT_SKELETON_SKULL_TYPE,
-                ModRegistry.MUTANT_SKELETON_SKULL_BLOCK.value(),
-                ModRegistry.MUTANT_SKELETON_WALL_SKULL_BLOCK.value());
+                ModSkullBlockTypes.MUTANT_SKELETON_SKULL,
+                ModBlocks.MUTANT_SKELETON_SKULL.value(),
+                ModBlocks.MUTANT_SKELETON_WALL_SKULL.value());
     }
 
     /**

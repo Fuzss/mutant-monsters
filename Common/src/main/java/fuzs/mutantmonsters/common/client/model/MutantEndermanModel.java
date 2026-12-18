@@ -157,7 +157,7 @@ public class MutantEndermanModel extends EntityModel<MutantEndermanRenderState> 
 
         if (state.animation == MutantEnderman.SCREAM_ANIMATION) {
             this.animateScream(state);
-            float scale = 1.0F - Mth.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
             faceYaw *= scale;
             facePitch *= scale;
             rightLegJointWalk *= scale;
@@ -173,7 +173,7 @@ public class MutantEndermanModel extends EntityModel<MutantEndermanRenderState> 
 
         if (state.animation == MutantEnderman.DEATH_ANIMATION) {
             this.animateDeath(state);
-            float scale = 1.0F - Mth.clamp(state.deathTime / 6.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.deathTime / 6.0F, 0.0F, 1.0F);
             faceYaw *= scale;
             facePitch *= scale;
             rightLegJointWalk *= scale;

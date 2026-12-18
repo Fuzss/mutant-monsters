@@ -16,11 +16,11 @@ public class ModBiomeTagsProvider extends AbstractTagsProvider<Biome> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModTags.WITHOUT_MUTANT_CREEPER_SPAWNS_BIOME_TAG);
+        this.tag(ModTags.Biomes.WITHOUT_MUTANT_CREEPER_SPAWNS);
         // Prevent spawning on the main end island as it makes the dragon fight needlessly harder.
         // Outer end islands are totally fine, however.
-        this.tag(ModTags.WITHOUT_MUTANT_ENDERMAN_SPAWNS_BIOME_TAG).add(Biomes.THE_END);
-        this.tag(ModTags.WITHOUT_MUTANT_SKELETON_SPAWNS_BIOME_TAG);
-        this.tag(ModTags.WITHOUT_MUTANT_ZOMBIE_SPAWNS_BIOME_TAG);
+        this.tag(ModTags.Biomes.WITHOUT_MUTANT_ENDERMAN_SPAWNS).add(Biomes.THE_END);
+        this.tag(ModTags.Biomes.WITHOUT_MUTANT_SKELETON_SPAWNS);
+        this.tag(ModTags.Biomes.WITHOUT_MUTANT_ZOMBIE_SPAWNS);
     }
 }

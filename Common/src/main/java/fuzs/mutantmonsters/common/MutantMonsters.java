@@ -8,6 +8,7 @@ import fuzs.mutantmonsters.common.handler.PlayerEventsHandler;
 import fuzs.mutantmonsters.common.handler.SpawningPreventionHandler;
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModSkullBlockTypes;
 import fuzs.mutantmonsters.common.network.ClientboundAddEntityDataMessage;
 import fuzs.mutantmonsters.common.network.ClientboundAnimationMessage;
 import fuzs.mutantmonsters.common.network.ClientboundMutantLevelParticlesMessage;
@@ -74,8 +75,8 @@ public class MutantMonsters implements ModConstructor {
 
     @Override
     public void onCommonSetup() {
-        SkullBlock.Type.TYPES.put(ModRegistry.MUTANT_SKELETON_SKULL_TYPE.getSerializedName(),
-                ModRegistry.MUTANT_SKELETON_SKULL_TYPE);
+        SkullBlock.Type.TYPES.put(ModSkullBlockTypes.MUTANT_SKELETON_SKULL.getSerializedName(),
+                ModSkullBlockTypes.MUTANT_SKELETON_SKULL);
     }
 
     @Override
@@ -94,54 +95,54 @@ public class MutantMonsters implements ModConstructor {
 
     @Override
     public void onRegisterEntityAttributes(EntityAttributesContext context) {
-        context.registerAttributes(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value(), CreeperMinion.createAttributes());
-        context.registerAttributes(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value(),
+        context.registerAttributes(ModEntityTypes.CREEPER_MINION.value(), CreeperMinion.createAttributes());
+        context.registerAttributes(ModEntityTypes.ENDERSOUL_CLONE.value(),
                 EndersoulClone.createAttributes());
-        context.registerAttributes(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(), MutantCreeper.createAttributes());
-        context.registerAttributes(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(),
+        context.registerAttributes(ModEntityTypes.MUTANT_CREEPER.value(), MutantCreeper.createAttributes());
+        context.registerAttributes(ModEntityTypes.MUTANT_ENDERMAN.value(),
                 MutantEnderman.createAttributes());
-        context.registerAttributes(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value(),
+        context.registerAttributes(ModEntityTypes.MUTANT_SNOW_GOLEM.value(),
                 MutantSnowGolem.createAttributes());
-        context.registerAttributes(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(), SpiderPig.createAttributes());
+        context.registerAttributes(ModEntityTypes.SPIDER_PIG.value(), SpiderPig.createAttributes());
         if (ModLoaderEnvironment.INSTANCE.getModLoader().isFabricLike()) {
-            context.registerAttributes(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(),
+            context.registerAttributes(ModEntityTypes.MUTANT_SKELETON.value(),
                     MutantSkeleton.createAttributes());
-            context.registerAttributes(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(),
+            context.registerAttributes(ModEntityTypes.MUTANT_ZOMBIE.value(),
                     MutantZombie.createAttributes());
         }
     }
 
     @Override
     public void onRegisterSpawnPlacements(SpawnPlacementsContext context) {
-        context.registerSpawnPlacement(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.CREEPER_MINION.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.ENDERSOUL_CLONE.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MUTANT_CREEPER.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MUTANT_ENDERMAN.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 MutantEnderman::checkMutantEndermanSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MUTANT_SKELETON.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MUTANT_SNOW_GOLEM.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MUTANT_ZOMBIE.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.SPIDER_PIG.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING,
                 Animal::checkAnimalSpawnRules);

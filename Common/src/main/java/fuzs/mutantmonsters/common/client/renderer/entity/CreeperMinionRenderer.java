@@ -38,14 +38,14 @@ public class CreeperMinionRenderer extends MobRenderer<CreeperMinion, CreeperRen
     @Override
     protected float getWhiteOverlayProgress(CreeperRenderState renderState) {
         float flashIntensity = renderState.swelling;
-        return (int) (flashIntensity * 10.0F) % 2 == 0 ? 0.0F : Mth.clamp(flashIntensity, 0.5F, 1.0F);
+        return (int) (flashIntensity * 10.0F) % 2 == 0 ? 0.0F : Math.clamp(flashIntensity, 0.5F, 1.0F);
     }
 
     @Override
     protected void scale(CreeperRenderState renderState, PoseStack poseStack) {
         float flashIntensity = renderState.swelling;
         float f1 = 1.0F + Mth.sin(flashIntensity * 100.0F) * flashIntensity * 0.01F;
-        flashIntensity = Mth.clamp(flashIntensity, 0.0F, 1.0F);
+        flashIntensity = Math.clamp(flashIntensity, 0.0F, 1.0F);
         flashIntensity *= flashIntensity;
         flashIntensity *= flashIntensity;
         float f2 = (1.0F + flashIntensity * 0.4F) * f1;

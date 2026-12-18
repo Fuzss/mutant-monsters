@@ -1,7 +1,7 @@
 package fuzs.mutantmonsters.common.mixin;
 
 import com.mojang.authlib.GameProfile;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModAttachmentTypes;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,11 +21,11 @@ abstract class ServerPlayerMixin extends Player {
 
     @Inject(method = "setShoulderEntityLeft", at = @At("TAIL"))
     protected void setShoulderEntityLeft(CompoundTag tag, CallbackInfo callback) {
-        ModRegistry.LEFT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE.set(this, EntityUtil.extractCreeperMinion(tag));
+        ModAttachmentTypes.LEFT_SHOULDER_CREEPER_MINION.set(this, EntityUtil.extractCreeperMinion(tag));
     }
 
     @Inject(method = "setShoulderEntityRight", at = @At("TAIL"))
     protected void setShoulderEntityRight(CompoundTag tag, CallbackInfo callback) {
-        ModRegistry.RIGHT_SHOULDER_CREEPER_MINION_ATTACHMENT_TYPE.set(this, EntityUtil.extractCreeperMinion(tag));
+        ModAttachmentTypes.RIGHT_SHOULDER_CREEPER_MINION.set(this, EntityUtil.extractCreeperMinion(tag));
     }
 }

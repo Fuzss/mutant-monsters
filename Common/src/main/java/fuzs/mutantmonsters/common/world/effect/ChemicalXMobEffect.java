@@ -16,10 +16,10 @@ import org.jspecify.annotations.Nullable;
 
 public class ChemicalXMobEffect extends InstantaneousMobEffect {
     public static final TargetingConditions.Selector IS_APPLICABLE = (LivingEntity livingEntity, ServerLevel serverLevel) -> {
-        return !livingEntity.is(ModTags.BOSSES_ENTITY_TYPE_TAG)
+        return !livingEntity.is(ModTags.EntityTypes.BOSSES)
                 && !MutantMonsters.CONFIG.get(ServerConfig.class).mutantXConversions.containsValue(livingEntity.getType())
-                && !livingEntity.is(ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value())
-                && !livingEntity.is(ModEntityTypes.ENDERSOUL_CLONE_ENTITY_TYPE.value());
+                && !livingEntity.is(ModEntityTypes.CREEPER_MINION.value())
+                && !livingEntity.is(ModEntityTypes.ENDERSOUL_CLONE.value());
     };
     public static final TargetingConditions TARGET_PREDICATE = TargetingConditions.forNonCombat()
             .selector(IS_APPLICABLE);

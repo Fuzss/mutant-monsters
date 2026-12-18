@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.network;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.puzzleslib.common.api.network.v4.message.MessageListener;
 import fuzs.puzzleslib.common.api.network.v4.message.play.ClientboundPlayMessage;
 import net.minecraft.core.particles.ParticleOptions;
@@ -44,7 +44,7 @@ public record ClientboundMutantLevelParticlesMessage(ParticleOptions particle,
             public void accept(Context context) {
                 RandomSource random = context.level().getRandom();
                 if (ClientboundMutantLevelParticlesMessage.this.particle
-                        == ModRegistry.ENDERSOUL_PARTICLE_TYPE.value()) {
+                        == ModParticleTypes.ENDERSOUL.value()) {
                     for (int i = 0; i < ClientboundMutantLevelParticlesMessage.this.amount; ++i) {
                         float f = (random.nextFloat() - 0.5F) * 1.8F;
                         float f1 = (random.nextFloat() - 0.5F) * 1.8F;
@@ -59,7 +59,7 @@ public record ClientboundMutantLevelParticlesMessage(ParticleOptions particle,
                                 + (double) (random.nextFloat() - 0.5F)
                                 * ClientboundMutantLevelParticlesMessage.this.speedZ;
                         context.level()
-                                .addAlwaysVisibleParticle(ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(),
+                                .addAlwaysVisibleParticle(ModParticleTypes.ENDERSOUL.value(),
                                         true,
                                         x,
                                         y,

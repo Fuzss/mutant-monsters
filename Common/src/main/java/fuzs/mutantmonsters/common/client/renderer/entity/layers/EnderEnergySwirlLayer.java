@@ -2,7 +2,7 @@ package fuzs.mutantmonsters.common.client.renderer.entity.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import fuzs.mutantmonsters.common.client.renderer.entity.EndersoulCloneRenderer;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -22,7 +22,7 @@ public abstract class EnderEnergySwirlLayer<S extends LivingEntityRenderState, M
     public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, S renderState, float yRot, float xRot) {
         poseStack.pushPose();
         this.scale(poseStack, this.getScale(renderState));
-        RenderType renderType = ModRenderTypes.energySwirl(EndersoulCloneRenderer.TEXTURE_LOCATION,
+        RenderType renderType = ModRenderPipelines.energySwirl(EndersoulCloneRenderer.TEXTURE_LOCATION,
                 renderState.ageInTicks * 0.008F,
                 renderState.ageInTicks * 0.008F);
         int color = ARGB.colorFromFloat(this.getAlpha(renderState), 0.9F, 0.3F, 1.0F);

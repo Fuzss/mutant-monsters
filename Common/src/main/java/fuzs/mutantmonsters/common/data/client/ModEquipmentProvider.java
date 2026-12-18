@@ -17,7 +17,7 @@ public class ModEquipmentProvider extends AbstractEquipmentProvider {
 
     @Override
     public void addEquipmentAssets(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> equipmentAssetConsumer) {
-        equipmentAssetConsumer.accept(ModItems.MUTANT_SKELETON_ARMOR_MATERIAL.assetId(),
-                onlyHumanoid(ModItems.MUTANT_SKELETON_ARMOR_MATERIAL.assetId().identifier()));
+        equipmentAssetConsumer.accept(ModItems.MUTANT_SKELETON.assetId(),
+                onlyHumanoid(ModItems.MUTANT_SKELETON.assetId().identifier()));
     }
 }

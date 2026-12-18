@@ -126,7 +126,7 @@ public class MutantZombieModel extends EntityModel<MutantZombieRenderState> {
 
             if (state.animation == MutantZombie.ROAR_ANIMATION) {
                 this.animateRoar(state);
-                float scale = 1.0F - Mth.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
+                float scale = 1.0F - Math.clamp(state.animationTime / 6.0F, 0.0F, 1.0F);
                 rightLegWalk *= scale;
                 leftLegWalk *= scale;
                 walkAnim *= scale;
@@ -135,7 +135,7 @@ public class MutantZombieModel extends EntityModel<MutantZombieRenderState> {
 
             if (state.animation == MutantZombie.THROW_ANIMATION) {
                 this.animateThrow(state);
-                float scale = 1.0F - Mth.clamp(state.animationTime / 3.0F, 0.0F, 1.0F);
+                float scale = 1.0F - Math.clamp(state.animationTime / 3.0F, 0.0F, 1.0F);
                 rightLegWalk *= scale;
                 leftLegWalk *= scale;
                 walkAnim *= scale;
@@ -143,7 +143,7 @@ public class MutantZombieModel extends EntityModel<MutantZombieRenderState> {
             }
         } else {
             this.animateDeath(state);
-            float scale = 1.0F - Mth.clamp(state.deathTime / 6.0F, 0.0F, 1.0F);
+            float scale = 1.0F - Math.clamp(state.deathTime / 6.0F, 0.0F, 1.0F);
             rightLegWalk *= scale;
             leftLegWalk *= scale;
             walkAnim *= scale;

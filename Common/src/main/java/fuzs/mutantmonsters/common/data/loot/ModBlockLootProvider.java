@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.data.loot;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModBlocks;
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractBlockLootSubProvider;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -20,7 +20,7 @@ public class ModBlockLootProvider extends AbstractBlockLootSubProvider {
 
     @Override
     public void generate() {
-        this.add(ModRegistry.MUTANT_SKELETON_SKULL_BLOCK.value(), (Block block) -> {
+        this.add(ModBlocks.MUTANT_SKELETON_SKULL.value(), (Block block) -> {
             return LootTable.lootTable()
                     .withPool(this.applyExplosionCondition(block,
                             LootPool.lootPool()

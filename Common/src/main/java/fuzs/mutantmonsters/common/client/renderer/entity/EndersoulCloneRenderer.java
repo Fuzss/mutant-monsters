@@ -3,7 +3,7 @@ package fuzs.mutantmonsters.common.client.renderer.entity;
 import fuzs.mutantmonsters.common.MutantMonsters;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
 import fuzs.mutantmonsters.common.client.renderer.entity.state.EndersoulCloneRenderState;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import fuzs.mutantmonsters.common.world.entity.EndersoulClone;
 import net.minecraft.client.model.monster.enderman.EndermanModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -44,7 +44,7 @@ public class EndersoulCloneRenderer extends MobRenderer<EndersoulClone, Endersou
 
     @Override
     protected RenderType getRenderType(EndersoulCloneRenderState renderState, boolean bodyVisible, boolean translucent, boolean glowing) {
-        return ModRenderTypes.energySwirl(this.getTextureLocation(renderState),
+        return ModRenderPipelines.energySwirl(this.getTextureLocation(renderState),
                 renderState.ageInTicks * 0.008F,
                 renderState.ageInTicks * 0.008F);
     }

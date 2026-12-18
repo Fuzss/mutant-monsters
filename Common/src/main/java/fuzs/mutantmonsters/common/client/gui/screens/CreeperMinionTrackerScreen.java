@@ -6,16 +6,15 @@ import fuzs.mutantmonsters.common.network.client.ServerboundCreeperMinionTracker
 import fuzs.mutantmonsters.common.world.entity.CreeperMinion;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 
 import java.text.DecimalFormat;
@@ -59,15 +58,15 @@ public class CreeperMinionTrackerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.text(this.font,
                 this.title,
                 this.leftPos + this.titleLabelX,
                 this.topPos + this.titleLabelY,
                 0xFF404040,
                 false);
-        this.name.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        this.name.extractRenderState(guiGraphics);
         guiGraphics.text(this.font, HEALTH_COMPONENT, (this.leftPos + 13), (this.topPos + 31), 0xFF404040, false);
         guiGraphics.text(this.font, EXPLOSION_COMPONENT, (this.leftPos + 13), (this.topPos + 51), 0xFF404040, false);
         guiGraphics.text(this.font, BLAST_RADIUS_COMPONENT, (this.leftPos + 13), (this.topPos + 71), 0xFF404040, false);
@@ -158,9 +157,9 @@ public class CreeperMinionTrackerScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -170,7 +169,7 @@ public class CreeperMinionTrackerScreen extends Screen {
                 this.imageHeight,
                 256,
                 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos + 15,
                 this.topPos + 16,
@@ -180,10 +179,10 @@ public class CreeperMinionTrackerScreen extends Screen {
                 5,
                 256,
                 256);
-        float healthProgress = Mth.clamp(this.creeperMinion.getHealth() / this.creeperMinion.getMaxHealth(),
+        float healthProgress = Math.clamp(this.creeperMinion.getHealth() / this.creeperMinion.getMaxHealth(),
                 0.0F,
                 1.0F);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos + 15,
                 this.topPos + 16,

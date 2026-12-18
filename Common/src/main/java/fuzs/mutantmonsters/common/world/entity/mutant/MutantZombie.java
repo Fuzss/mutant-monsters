@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.world.entity.mutant;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModDamageTypes;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.ai.goal.AnimationGoal;
@@ -383,7 +383,7 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
             }
 
             DamageSource damageSource = DamageHelper.damageSource(this.level(),
-                    ModRegistry.MUTANT_ZOMBIE_SEISMIC_WAVE_DAMAGE_TYPE,
+                    ModDamageTypes.MUTANT_ZOMBIE_SEISMIC_WAVE,
                     this);
             for (Entity entity : this.level()
                     .getEntities(this, box, EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(this::canHarm))) {
@@ -556,17 +556,17 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_ZOMBIE_DEATH.value();
     }
 
     @Override
@@ -678,7 +678,7 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
                         target.setInvulnerableTime(10);
                         EntityUtil.sendPlayerVelocityPacket(target);
                         EntityUtil.stunRavager(target);
-                        this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_GRUNT_SOUND_EVENT.value(),
+                        this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_GRUNT.value(),
                                 0.3F,
                                 0.8F + this.mob.random.nextFloat() * 0.4F);
                     }
@@ -740,7 +740,7 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
             }
 
             if (this.mob.animationTick == 10) {
-                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_ROAR_SOUND_EVENT.value(),
+                this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_ROAR.value(),
                         3.0F,
                         0.7F + this.mob.random.nextFloat() * 0.2F);
 
@@ -754,7 +754,7 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
                         double d = Math.sqrt(x * x + z * z);
                         entity.setDeltaMovement(x / d * 0.7, 0.3, z / d * 0.7);
                         DamageSource damageSource = DamageHelper.damageSource(this.mob.level(),
-                                ModRegistry.PIERCING_MOB_ATTACK_DAMAGE_TYPE,
+                                ModDamageTypes.PIERCING_MOB_ATTACK,
                                 this.mob);
                         entity.hurtServer((ServerLevel) this.mob.level(),
                                 damageSource,
@@ -802,7 +802,7 @@ public class MutantZombie extends MutantMonster implements AnimatedEntity {
         public void start() {
             super.start();
             this.mob.ambientSoundTime = -this.mob.getAmbientSoundInterval();
-            this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_ATTACK_SOUND_EVENT.value(),
+            this.mob.playSound(ModSoundEvents.ENTITY_MUTANT_ZOMBIE_ATTACK.value(),
                     0.3F,
                     0.8F + this.mob.random.nextFloat() * 0.4F);
         }

@@ -1,6 +1,6 @@
 package fuzs.mutantmonsters.common.data.loot;
 
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModLootTables;
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractLootSubProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -19,17 +19,17 @@ public class ModEntityLootProvider extends AbstractLootSubProvider {
 
     @Override
     public void generate() {
-        this.output.accept(ModRegistry.MUTANT_ENDERMAN_CONTINUOUS_LOOT_TABLE,
+        this.output.accept(ModLootTables.MUTANT_ENDERMAN_CONTINUOUS,
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(LootItem.lootTableItem(Items.ENDER_PEARL))
                                 .add(LootItem.lootTableItem(Items.ENDER_EYE))));
-        this.output.accept(ModRegistry.CHARGED_MUTANT_CREEPER_LOOT_TABLE,
+        this.output.accept(ModLootTables.CHARGED_MUTANT_CREEPER,
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(NestedLootTable.lootTableReference(this.output.lookup(Registries.LOOT_TABLE)
                                         .getOrThrow(BuiltInLootTables.CHARGED_CREEPER)))));
-        this.output.accept(ModRegistry.CHARGED_CREEPER_MINION_LOOT_TABLE,
+        this.output.accept(ModLootTables.CHARGED_CREEPER_MINION,
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .add(NestedLootTable.lootTableReference(this.output.lookup(Registries.LOOT_TABLE)

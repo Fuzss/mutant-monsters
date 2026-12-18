@@ -2,7 +2,7 @@ package fuzs.mutantmonsters.common.world.entity;
 
 import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import fuzs.mutantmonsters.common.init.ModItems;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModLootTables;
 import fuzs.mutantmonsters.common.init.ModSoundEvents;
 import fuzs.mutantmonsters.common.proxy.Proxy;
 import fuzs.mutantmonsters.common.util.EntityUtil;
@@ -167,7 +167,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
     }
 
     public void setExplosionRadius(float radius) {
-        this.entityData.set(DATA_EXPLOSION_RADIUS, Mth.clamp(radius, 0.0F, 4.0F));
+        this.entityData.set(DATA_EXPLOSION_RADIUS, Math.clamp(radius, 0.0F, 4.0F));
     }
 
     @Override
@@ -185,7 +185,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
     }
 
     @Override
-    protected boolean canBeABaby() {
+    public boolean canBeABaby() {
         return false;
     }
 
@@ -227,7 +227,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
             entity.dropFromLootTable(level,
                     damageSource,
                     false,
-                    ModRegistry.CHARGED_CREEPER_MINION_LOOT_TABLE,
+                    ModLootTables.CHARGED_CREEPER_MINION,
                     (ItemStack itemStack) -> {
                         entity.spawnAtLocation(level, itemStack);
                     });
@@ -247,7 +247,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
 
             int i = this.getExplodeState();
             if (i > 0 && this.timeSinceIgnited == 0) {
-                this.playSound(ModSoundEvents.ENTITY_CREEPER_MINION_PRIMED_SOUND_EVENT.value(),
+                this.playSound(ModSoundEvents.ENTITY_CREEPER_MINION_PRIMED.value(),
                         1.0F,
                         this.getVoicePitch());
             }
@@ -301,7 +301,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
     public InteractionResult mobInteract(Player player, InteractionHand interactionHand) {
         ItemStack itemInHand = player.getItemInHand(interactionHand);
         if (this.isTame()) {
-            if (itemInHand.is(ModItems.CREEPER_MINION_TRACKER_ITEM)) {
+            if (itemInHand.is(ModItems.CREEPER_MINION_TRACKER)) {
                 if (this.level().isClientSide()) {
                     Proxy.INSTANCE.displayCreeperMinionTrackerGUI(this);
                 }
@@ -378,13 +378,13 @@ public class CreeperMinion extends ShoulderRidingEntity {
             }
 
             return InteractionResult.SUCCESS;
-        } else if (player.isCreative() && itemInHand.is(ModItems.CREEPER_MINION_TRACKER_ITEM)
+        } else if (player.isCreative() && itemInHand.is(ModItems.CREEPER_MINION_TRACKER)
                 && this.getOwner() == null) {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 this.setTame(true, true);
                 this.setOwner(player);
                 serverPlayer.sendSystemMessage(Component.translatable(
-                        ModItems.CREEPER_MINION_TRACKER_ITEM.value().getDescriptionId() + ".tame_success",
+                        ModItems.CREEPER_MINION_TRACKER.value().getDescriptionId() + ".tame_success",
                         this.getDisplayName(),
                         player.getDisplayName()));
             }
@@ -437,7 +437,7 @@ public class CreeperMinion extends ShoulderRidingEntity {
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return super.canAttack(target) && !target.is(ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value());
+        return super.canAttack(target) && !target.is(ModEntityTypes.MUTANT_CREEPER.value());
     }
 
     @Override
@@ -481,17 +481,17 @@ public class CreeperMinion extends ShoulderRidingEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_CREEPER_MINION_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_CREEPER_MINION_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_CREEPER_MINION_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_CREEPER_MINION_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_CREEPER_MINION_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_CREEPER_MINION_DEATH.value();
     }
 
     @Override

@@ -31,8 +31,6 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -50,7 +48,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WebBlock;
@@ -65,7 +62,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, NeutralMob {
+public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, NeutralMob, Saddleable {
     private static final Identifier STEP_HEIGHT_MODIFIER_WITH_PASSENGER_ID = MutantMonsters.id("with_passenger");
     private static final AttributeModifier STEP_HEIGHT_MODIFIER_WITH_PASSENGER = new AttributeModifier(
             STEP_HEIGHT_MODIFIER_WITH_PASSENGER_ID,
@@ -119,7 +116,7 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
                 new NonTameRandomTargetGoal<>(this,
                         Mob.class,
                         true,
-                        (LivingEntity livingEntity, ServerLevel serverLevel) -> livingEntity.is(ModTags.SPIDER_PIG_TARGETS_ENTITY_TYPE_TAG)));
+                        (LivingEntity livingEntity, ServerLevel serverLevel) -> livingEntity.is(ModTags.EntityTypes.SPIDER_PIG_TARGETS)));
         this.targetSelector.addGoal(4, new ResetUniversalAngerTargetGoal<>(this, true));
     }
 
@@ -143,13 +140,8 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance mobEffect) {
-        return !mobEffect.is(MobEffects.POISON) && super.canBeAffected(mobEffect);
-    }
-
-    @Override
     public boolean isFood(ItemStack itemStack) {
-        return itemStack.is(ModTags.SPIDER_PIG_FOOD_ITEM_TAG);
+        return itemStack.is(ModTags.Items.SPIDER_PIG_FOOD);
     }
 
     @Override
@@ -284,7 +276,7 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
         }
 
         float damageAmount = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        if (!target.is(this.getType()) && !target.is(ModTags.SPIDER_PIG_FRIENDS_ENTITY_TYPE_TAG)) {
+        if (!target.is(this.getType()) && !target.is(ModTags.EntityTypes.SPIDER_PIG_FRIENDS)) {
             if (serverLevel.getBlockStates(target.getBoundingBox())
                     .anyMatch((BlockState state) -> state.is(Blocks.COBWEB))) {
                 damageAmount += 4.0F;
@@ -333,9 +325,8 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
     }
 
     @Override
-    protected Holder<SoundEvent> getEquipSound(EquipmentSlot equipmentSlot, ItemStack itemStack, Equippable equippable) {
-        return equipmentSlot == EquipmentSlot.SADDLE ? SoundEvents.PIG_SADDLE :
-                super.getEquipSound(equipmentSlot, itemStack, equippable);
+    public Holder<SoundEvent> getSaddleEquipSound() {
+        return SoundEvents.PIG_SADDLE;
     }
 
     @Override
@@ -461,8 +452,8 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
             }
         }
 
-        if (livingEntity.is(ModTags.SPIDER_PIG_TARGETS_ENTITY_TYPE_TAG) && livingEntity instanceof Mob mob) {
-            return mob.convertTo(ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(),
+        if (livingEntity.is(ModTags.EntityTypes.SPIDER_PIG_TARGETS) && livingEntity instanceof Mob mob) {
+            return mob.convertTo(ModEntityTypes.SPIDER_PIG.value(),
                     ConversionParams.single(this, false, false),
                     Function.identity()::apply) == null;
         }
@@ -492,7 +483,7 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
         if (this.random.nextInt(20) == 0) {
             return EntityTypes.PIG.create(serverLevel, EntitySpawnReason.BREEDING);
         } else {
-            SpiderPig spiderPig = ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value()
+            SpiderPig spiderPig = ModEntityTypes.SPIDER_PIG.value()
                     .create(serverLevel, EntitySpawnReason.BREEDING);
             EntityReference<LivingEntity> ownerReference = this.getOwnerReference();
             if (spiderPig != null && ownerReference != null) {
@@ -530,17 +521,17 @@ public class SpiderPig extends TamableAnimal implements PlayerRideableJumping, N
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSoundEvents.ENTITY_SPIDER_PIG_AMBIENT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_SPIDER_PIG_AMBIENT.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_SPIDER_PIG_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_SPIDER_PIG_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_SPIDER_PIG_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_SPIDER_PIG_DEATH.value();
     }
 
     @Override

@@ -1,7 +1,6 @@
 package fuzs.mutantmonsters.common.client.model;
 
 import fuzs.mutantmonsters.common.client.renderer.entity.state.CreeperMinionRenderState;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartNames;
 import net.minecraft.client.model.geom.builders.MeshTransformer;

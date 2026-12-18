@@ -2,7 +2,7 @@ package fuzs.mutantmonsters.common.world.item;
 
 import fuzs.mutantmonsters.common.MutantMonsters;
 import fuzs.mutantmonsters.common.config.ServerConfig;
-import fuzs.mutantmonsters.common.init.ModRegistry;
+import fuzs.mutantmonsters.common.init.ModParticleTypes;
 import fuzs.mutantmonsters.common.init.ModTags;
 import fuzs.mutantmonsters.common.util.EntityUtil;
 import fuzs.mutantmonsters.common.world.entity.mutant.MutantEnderman;
@@ -65,7 +65,7 @@ public class EndersoulHandItem extends Item {
         } else if (!MutantEnderman.canBlockBeHeld(level,
                 pos,
                 blockState,
-                ModTags.ENDERSOUL_HAND_HOLDABLE_IMMUNE_BLOCK_TAG)) {
+                ModTags.Blocks.ENDERSOUL_HAND_HOLDABLE_IMMUNE)) {
             return InteractionResult.PASS;
         } else if (!level.mayInteract(player, pos)) {
             return InteractionResult.PASS;
@@ -124,7 +124,7 @@ public class EndersoulHandItem extends Item {
                             1.0F,
                             1.0F);
                     MutantEnderman.teleportAttack(serverLevel, player);
-                    EntityUtil.sendParticlePacket(player, ModRegistry.ENDERSOUL_PARTICLE_TYPE.value(), 256);
+                    EntityUtil.sendParticlePacket(player, ModParticleTypes.ENDERSOUL.value(), 256);
                     player.getCooldowns().addCooldown(itemInHand, 200);
                     ItemHelper.hurtAndBreak(itemInHand, 4, player, interactionHand);
                 }

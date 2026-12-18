@@ -7,7 +7,6 @@ import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 public class SkullSpiritParticle extends SingleQuadParticle {
@@ -31,7 +30,7 @@ public class SkullSpiritParticle extends SingleQuadParticle {
     @Override
     public float getQuadSize(float partialTick) {
         float scale = (this.age + partialTick) / this.lifetime * 32.0F;
-        return this.quadSize * Mth.clamp(scale, 0.0F, 1.0F);
+        return this.quadSize * Math.clamp(scale, 0.0F, 1.0F);
     }
 
     @Override

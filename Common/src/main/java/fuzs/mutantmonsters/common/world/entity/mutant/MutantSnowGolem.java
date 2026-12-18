@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
@@ -207,11 +208,13 @@ public class MutantSnowGolem extends AbstractGolem implements RangedAttackMob, S
                                 .canSurvive(serverLevel, pos);
                         boolean placeIce = serverLevel.isWaterAt(posDown) && serverLevel.getBlockState(posDown)
                                 .getBlock() instanceof LiquidBlock;
-                        if (serverLevel.getFluidState(pos).getType() == Fluids.FLOWING_WATER) {
+                        FluidState fluidState = serverLevel.getFluidState(pos);
+                        if (fluidState.is(Fluids.WATER) && !fluidState.isSource()) {
                             serverLevel.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
                         }
 
-                        if (serverLevel.getFluidState(posAbove).getType() == Fluids.FLOWING_WATER) {
+                        FluidState fluidStateAbove = serverLevel.getFluidState(posAbove);
+                        if (fluidStateAbove.is(Fluids.WATER) && !fluidStateAbove.isSource()) {
                             serverLevel.setBlockAndUpdate(posAbove, Blocks.ICE.defaultBlockState());
                         }
 
@@ -442,17 +445,17 @@ public class MutantSnowGolem extends AbstractGolem implements RangedAttackMob, S
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return ModSoundEvents.ENTITY_MUTANT_SNOW_GOLEM_HURT_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_SNOW_GOLEM_HURT.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSoundEvents.ENTITY_MUTANT_SNOW_GOLEM_DEATH_SOUND_EVENT.value();
+        return ModSoundEvents.ENTITY_MUTANT_SNOW_GOLEM_DEATH.value();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockState) {
-        this.playSound(SoundEvents.SNOW_STEP, 0.15F, 1.0F);
+        SoundEvents.SNOW.stepSound().ifPresent(sound -> this.playSound(sound, 0.15F, 1.0F));
     }
 
     class ThrowIceGoal extends Goal {

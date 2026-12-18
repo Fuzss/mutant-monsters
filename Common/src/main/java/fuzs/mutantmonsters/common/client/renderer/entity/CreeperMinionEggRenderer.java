@@ -6,7 +6,7 @@ import fuzs.mutantmonsters.common.client.model.CreeperMinionEggModel;
 import fuzs.mutantmonsters.common.client.model.geom.ModModelLayers;
 import fuzs.mutantmonsters.common.client.renderer.entity.layers.PowerableLayer;
 import fuzs.mutantmonsters.common.client.renderer.entity.state.CreeperMinionEggRenderState;
-import fuzs.mutantmonsters.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.mutantmonsters.common.client.renderer.pipeline.ModRenderPipelines;
 import fuzs.mutantmonsters.common.world.entity.CreeperMinionEgg;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -46,7 +46,7 @@ public class CreeperMinionEggRenderer extends EntityRenderer<CreeperMinionEgg, C
                 OverlayTexture.NO_OVERLAY,
                 renderState.outlineColor);
         if (renderState.isCharged) {
-            RenderType renderType = ModRenderTypes.energySwirl(PowerableLayer.LIGHTNING_TEXTURE,
+            RenderType renderType = ModRenderPipelines.energySwirl(PowerableLayer.LIGHTNING_TEXTURE,
                     renderState.ageInTicks * 0.01F,
                     renderState.ageInTicks * 0.01F);
             int color = ARGB.colorFromFloat(1.0F, 0.5F, 0.5F, 0.5F);

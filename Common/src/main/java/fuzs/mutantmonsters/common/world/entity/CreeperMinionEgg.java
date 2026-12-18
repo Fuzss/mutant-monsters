@@ -52,7 +52,7 @@ public class CreeperMinionEgg extends Entity implements OwnableEntity {
     }
 
     public CreeperMinionEgg(MutantCreeper spawner) {
-        this(ModEntityTypes.CREEPER_MINION_EGG_ENTITY_TYPE.value(), spawner.level());
+        this(ModEntityTypes.CREEPER_MINION_EGG.value(), spawner.level());
         this.setPos(spawner.getX(), spawner.getY(), spawner.getZ());
         this.setCharged(spawner.isCharged());
     }
@@ -178,7 +178,7 @@ public class CreeperMinionEgg extends Entity implements OwnableEntity {
     }
 
     private void hatch(Player player) {
-        CreeperMinion creeperMinion = ModEntityTypes.CREEPER_MINION_ENTITY_TYPE.value()
+        CreeperMinion creeperMinion = ModEntityTypes.CREEPER_MINION.value()
                 .create(this.level(), EntitySpawnReason.BREEDING);
         if (creeperMinion != null) {
             if (!CommonAbstractions.INSTANCE.onAnimalTame(creeperMinion, player)) {
@@ -189,7 +189,7 @@ public class CreeperMinionEgg extends Entity implements OwnableEntity {
             creeperMinion.setCharged(this.isCharged());
             creeperMinion.setPos(this.getX(), this.getY(), this.getZ());
             this.level().addFreshEntity(creeperMinion);
-            this.playSound(ModSoundEvents.ENTITY_CREEPER_MINION_EGG_HATCH_SOUND_EVENT.value(),
+            this.playSound(ModSoundEvents.ENTITY_CREEPER_MINION_EGG_HATCH.value(),
                     0.7F,
                     0.9F + this.random.nextFloat() * 0.1F);
             this.discard();
@@ -246,7 +246,7 @@ public class CreeperMinionEgg extends Entity implements OwnableEntity {
                                 this.spawnAtLocation(serverLevel, Items.GUNPOWDER);
                             }
                         } else {
-                            this.spawnAtLocation(serverLevel, ModItems.CREEPER_SHARD_ITEM.value());
+                            this.spawnAtLocation(serverLevel, ModItems.CREEPER_SHARD.value());
                         }
                     }
 
