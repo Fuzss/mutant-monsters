@@ -1,9 +1,10 @@
-// 26.3	2026-12-06T00:57:46.053011	mutantmonsters-global/Tags for minecraft:entity_type mod id vanilla
+// 26.4	2026-12-18T15:06:29.595135	mutantmonsters-global/Tags for minecraft:entity_type
 acdc99df8da88744ee2f13c39250c7f6da7fc965 data/enderzoology/tags/entity_type/concussion_immune.json
 e5a8ec2f43036495bb95f251aabbbae976b92553 data/minecraft/tags/entity_type/arthropod.json
 e5a8ec2f43036495bb95f251aabbbae976b92553 data/minecraft/tags/entity_type/can_equip_saddle.json
 7c23c570b46522f734b83c1ad9d523a3dd8ebf42 data/minecraft/tags/entity_type/fall_damage_immune.json
-69804e7d53efc224a7b0fec5e285fcf2e0e7925b data/minecraft/tags/entity_type/freeze_immune_entity_types.json
+69804e7d53efc224a7b0fec5e285fcf2e0e7925b data/minecraft/tags/entity_type/immune_to_freezing.json
+e5a8ec2f43036495bb95f251aabbbae976b92553 data/minecraft/tags/entity_type/immune_to_poison.json
 6a7a0d483c991e3e2ccc8793c6bea5f67684440a data/minecraft/tags/entity_type/impact_projectiles.json
 1b89c042c04a200a23a8eda70e1507ff3ea39323 data/minecraft/tags/entity_type/skeletons.json
 ad045d1a4ce1e90906fa9151fd31d16c9753c429 data/minecraft/tags/entity_type/zombies.json
