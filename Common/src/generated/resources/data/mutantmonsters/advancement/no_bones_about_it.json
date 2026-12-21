@@ -15,7 +15,7 @@
         "killing_blow": {
           "direct_entity": {
             "type": "#minecraft:arrows",
-            "nbt": "{ShotFromCrossbow:1b}"
+            "nbt": "{weapon:{id:\"minecraft:crossbow\"}}"
           },
           "source_entity": {
             "equipment": {
