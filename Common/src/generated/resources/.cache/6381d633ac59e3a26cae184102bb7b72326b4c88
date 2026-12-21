@@ -1,9 +1,9 @@
-// 26.4.1	2026-12-21T01:59:02.671709	mutantmonsters-global/Registries for Reloadable (mutantmonsters[1]): [mutantmonsters]
+// 26.4.1	2026-12-21T10:39:56.801817	mutantmonsters-global/Registries for Reloadable (mutantmonsters[1]): [mutantmonsters]
 6015f02c281dcf3dc55aadf1af710872627117fe data/mutantmonsters/advancement/burn_zombie_burn.json
 4e5a5bf6083dfb825dc1d4e2b41f0b08f6b20983 data/mutantmonsters/advancement/frosty_the_snow_golem.json
 1b1217a3357d0f74a8e13704a1b39f3bfb7dc885 data/mutantmonsters/advancement/gunpowder_spice.json
 64880b731336918d63c48420407545c5a5a18b3a data/mutantmonsters/advancement/hulk_smash.json
-d0a14aa4eb6c5cda436fbb2ca91f52eea2742a02 data/mutantmonsters/advancement/no_bones_about_it.json
+1666f3578df16d968fa0f5631e259318abd58481 data/mutantmonsters/advancement/no_bones_about_it.json
 565d02129dd1c10c22540f58a77948545e93f841 data/mutantmonsters/advancement/recipes/combat/mutant_skeleton_arms.json
 ee05d2feda0db93a9ff0036bb7a8b5ff7b74c194 data/mutantmonsters/advancement/recipes/combat/mutant_skeleton_boots.json
 da2730044a378b328b9e56663135d6211d6f5717 data/mutantmonsters/advancement/recipes/combat/mutant_skeleton_chestplate.json
