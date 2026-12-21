@@ -21,6 +21,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
@@ -121,7 +122,11 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                                         .direct(EntityPredicate.Builder.entity()
                                                 .of(entityTypeLookup, EntityTypeTags.ARROWS)
                                                 .nbt(new NbtPredicate(Util.make(new CompoundTag(),
-                                                        tag -> tag.putBoolean("ShotFromCrossbow", true)))))
+                                                        // AbstractArrow's saved firing weapon key
+                                                        tag -> tag.put("weapon",
+                                                                ItemStackTemplate.CODEC.encodeStart(NbtOps.INSTANCE,
+                                                                        new ItemStackTemplate(Items.CROSSBOW))
+                                                                        .getOrThrow())))))
                                         .source(EntityPredicate.Builder.entity()
                                                 .equipment(EntityEquipmentPredicate.Builder.equipment()
                                                         .head(ItemPredicate.Builder.item()
